@@ -1,10 +1,4 @@
-# My Personal Project
+# A rating app
+## rate custom items in custom categories
 
-## A subtitle
-
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
-
-An example of text with **bold** and *italic* fonts.  
+My project is to create an application that lets the user rate anything they want. It lets you enter **custom catergories** and **custom items** in the categories to _rate_. Every item in the categories will get a _star_ rating of 1 to 5, a limited description, the title and possibly an cover image. Possible features inculding having multiple ratings, sorting items by ratings, having catergories within catergories and showing images. Since this project is very customizble, people can use this to store anything they want. This project interest me because it allows me to keep events that I've done into some sort of lists. Shows, games, or music can be revisited by ratings and also keeps a little memory of how I felt about the item. 
