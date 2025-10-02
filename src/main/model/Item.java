@@ -6,13 +6,35 @@ public class Item {
     private String description;
     private int rating;
 
+    //REQUIRES: name != null && 0 <= rating <= 5
+    //MODIFIES: this
+    //EFFECTS: creates a new item with given name, optional description and rating
     public Item(String name, String description, int rating) {
         this.name = name;
         this.rating = rating;
         this.description = description;
     }
 
+    //REQUIRES: rating <= 5
+    //MODIFIES: this
+    //EFFECTS: increase rating by 1, if rating is at max, do nothing
+    public void increaseRating() {
 
+    }
+
+    //REQUIRES: rating >= 0
+    //MODIFIES: this
+    //EFFECTS: decrease rating by 1, if rating is at min, do nothing
+    public void decreaseRating() { 
+
+    }
+
+    //MODIFIES: this
+    //EFFECTS: resets rating to 0
+    public void resetRating() {
+
+    }
+    
 
 
     //Setters and Getters
