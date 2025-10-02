@@ -14,27 +14,40 @@ public class Category {
     private ArrayList<Item> items;
 
     //Constructs a Category with a given name and description
+    //REQUIRES: name != null
     //MODIFIES: this
     //EFFECTS: category is created with name and description
     public Category(String name, String description) {
         //stub
     }
 
-    public void addItem(){
+    //Add item to lists
+    //REQURIES: item != null
+    //MODIFIES: this
+    //EFFECTS: 
+    public void addItem(Item item){
         //stub
     }
 
-l
-    public String getName(){
+    //Remove item from lists
+    //REQUIRES: item != null
+    //MODIFIES: this
+    //EFFECTS: removes the item if it is present in the list
+    public void removeItem(Item item) {
         //stub
+    }
+
+//Getters and Setters
+    public String getName(){
+        return "";//stub
     }
 
     public String getDescription(){
-        //stub
+        return "";//stub
     }
 
     //Returns the list of tiems in this category
     public ArrayList<Item> getItems(){
-        //stub
+        return items;//stub
     }
 }
