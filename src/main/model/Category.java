@@ -12,6 +12,7 @@ public class Category {
     private String name;
     private String description;
     private ArrayList<Item> items;
+    private double averageRating;
 
     //Constructs a Category with a given name and description
     //REQUIRES: name != null
@@ -32,22 +33,56 @@ public class Category {
     //Remove item from lists
     //REQUIRES: item != null
     //MODIFIES: this
-    //EFFECTS: removes the item if it is present in the list
+    //EFFECTS: removes the item if it is present in the list, else no change occurs
     public void removeItem(Item item) {
         //stub
     }
 
-//Getters and Setters
-    public String getName(){
-        return "";//stub
+    //REQUIRES: name != null
+    //EFFECTS: return the first item in category with the given name or null if none exists
+    public Item findItemByName(String name) {
+        return items.get(0); //stub
     }
 
-    public String getDescription(){
-        return "";//stub
+    //REQURIES: name != null
+    //EFFECTS: returns true if item exists, else false
+    public boolean hasItem(String name) {
+        return false; //stub
     }
 
-    //Returns the list of tiems in this category
-    public ArrayList<Item> getItems(){
-        return items;//stub
+    //EFFECTS: removes all item in the category
+    public void clearItems() {
+        //stub
     }
+
+    //EFFECTS: return the number of items in this category
+    public int getItemsCount(){ 
+        return 0;
+    }
+
+    //Setters and Getters
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public ArrayList<Item> getItems() {
+        return items;
+    }
+
+    public double getAverageRating() {
+        return averageRating;
+    }
+    
 }
