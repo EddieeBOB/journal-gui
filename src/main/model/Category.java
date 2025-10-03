@@ -22,6 +22,14 @@ public class Category {
         //stub
     }
 
+    //Overloading constructor, consturcts a Category with given name but no description
+    //REQUIRES: name != null
+    //MODIFIES: this
+    //EFFECTS: category is created with name and description is empty 
+    public Category(String name){
+        //stub
+    }
+
     //Add item to lists
     //REQURIES: item != null
     //MODIFIES: this
@@ -60,6 +68,11 @@ public class Category {
         return 0;
     }
 
+    //EFFECTS: average rating must be one decimal place
+    public double getAverageRating() {
+        return averageRating;
+    }
+
     //Setters and Getters
     public String getName() {
         return name;
@@ -77,12 +90,7 @@ public class Category {
         this.description = description;
     }
 
-    public ArrayList<Item> getItems() {
+    public ArrayList<Item> getListsOfItems() {
         return items;
     }
-
-    public double getAverageRating() {
-        return averageRating;
-    }
-    
 }

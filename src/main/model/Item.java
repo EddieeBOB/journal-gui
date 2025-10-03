@@ -34,8 +34,6 @@ public class Item {
     public void resetRating() {
 
     }
-    
-
 
     //Setters and Getters
     public String getName() {
@@ -56,6 +54,4 @@ public class Item {
     public void setRating(int rating) {
         this.rating = rating;
     }
-
-
 }
