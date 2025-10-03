@@ -15,9 +15,9 @@ public class ItemTests {
 
     @Test
     void testConstructor(){
-        assertEquals("item1", item.getName());
+        assertEquals("test1", item.getName());
         assertEquals("this is a test1", item.getDescription());
-        assertEquals(3, item.getRating());
+        assertEquals(1, item.getRating());
     }
 
     @Test
@@ -45,6 +45,12 @@ public class ItemTests {
         assertEquals(5, item.getRating());
     }
 
+    @Test
+    void testDecreaseRatingNormal(){
+        item.setRating(4);
+        item.decreaseRating();
+        assertEquals(3, item.getRating());
+    }
     @Test
     void testDecreaseRatingAtMin(){
         item.setRating(0);

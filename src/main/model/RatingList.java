@@ -19,7 +19,7 @@ public class RatingList{
 
     //MODIFIES: this
     //EFFECTS: returns the category with given name 
-    public Category findCategoryByName(String name) {
+    public void findCategoryByName(String name) {
         //stub
     }
 }

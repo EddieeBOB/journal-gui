@@ -19,20 +19,24 @@ public class Item {
     //MODIFIES: this
     //EFFECTS: increase rating by 1, if rating is at max, do nothing
     public void increaseRating() {
-
+        if(rating < 5){
+            this.rating++;
+        }
     }
 
     //REQUIRES: rating >= 0
     //MODIFIES: this
     //EFFECTS: decrease rating by 1, if rating is at min, do nothing
     public void decreaseRating() { 
-
+        if (rating > 0) {
+            this.rating--;
+        }
     }
 
     //MODIFIES: this
     //EFFECTS: resets rating to 0
     public void resetRating() {
-
+        this.rating = 0;
     }
 
     //Setters and Getters

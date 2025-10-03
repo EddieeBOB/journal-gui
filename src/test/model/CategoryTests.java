@@ -89,8 +89,16 @@ public class CategoryTests {
         testCategory.addItem(item1);
         testCategory.addItem(item2);
 
-        double avg = (item1.getRating() + item2.getRating() / 2.0);
+        double avg = ((item1.getRating() + item2.getRating()) / 2.0);
         avg = Math.round(avg * 10.0) / 10.0;
         assertEquals(avg, testCategory.getAverageRating());
+    }
+
+    @Test
+    void testSetterAndGetters(){
+        testCategory.setName("testName");
+        assertEquals("testName", testCategory.getName());
+        testCategory.setDescription("this is test description 2");
+        assertEquals("this is test description 2", testCategory.getDescription());
     }
 }

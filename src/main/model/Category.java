@@ -12,14 +12,15 @@ public class Category {
     private String name;
     private String description;
     private ArrayList<Item> items;
-    private double averageRating;
 
     //Constructs a Category with a given name and description
     //REQUIRES: name != null
     //MODIFIES: this
     //EFFECTS: category is created with name and description
     public Category(String name, String description) {
-        //stub
+        this.name = name;
+        this.description = description;
+        this.items = new ArrayList<Item>();
     }
 
     //Overloading constructor, consturcts a Category with given name but no description
@@ -27,7 +28,8 @@ public class Category {
     //MODIFIES: this
     //EFFECTS: category is created with name and description is empty 
     public Category(String name){
-        //stub
+        this.name = name;
+        this.description = "";
     }
 
     //Add item to lists
@@ -35,7 +37,7 @@ public class Category {
     //MODIFIES: this
     //EFFECTS: 
     public void addItem(Item item){
-        //stub
+        items.add(item);
     }
 
     //Remove item from lists
@@ -43,34 +45,50 @@ public class Category {
     //MODIFIES: this
     //EFFECTS: removes the item if it is present in the list, else no change occurs
     public void removeItem(Item item) {
-        //stub
+        items.remove(item);
     }
 
     //REQUIRES: name != null
     //EFFECTS: return the first item in category with the given name or null if none exists
     public Item findItemByName(String name) {
-        return items.get(0); //stub
+        for(Item i :items){
+            if(i.getName().equals(name)){
+                return i;
+            }
+        }
+        return null;
     }
 
     //REQURIES: name != null
     //EFFECTS: returns true if item exists, else false
     public boolean hasItem(String name) {
-        return false; //stub
+        for(Item i : items){
+            if(i.getName().equals(name)){
+                return true;
+            }
+        }
+        return false;
     }
 
     //EFFECTS: removes all item in the category
     public void clearItems() {
-        //stub
+        items = new ArrayList<Item>();
     }
 
     //EFFECTS: return the number of items in this category
     public int getItemsCount(){ 
-        return 0;
+        return items.size();
     }
 
     //EFFECTS: average rating must be one decimal place
     public double getAverageRating() {
-        return averageRating;
+        double result = 0;
+        for(Item i : items){ 
+            result += i.getRating();
+        }
+        result = result / 2.0;
+        result = Math.round(result * 10.0) / 10.0;
+        return result;
     }
 
     //Setters and Getters
