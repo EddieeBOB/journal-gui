@@ -13,77 +13,79 @@ public class Category {
     private String description;
     private ArrayList<Item> items;
 
-    //Constructs a Category with a given name and description
-    //REQUIRES: name != null
-    //MODIFIES: this
-    //EFFECTS: category is created with name and description
+    // Constructs a Category with a given name and description
+    // REQUIRES: name != null
+    // MODIFIES: this
+    // EFFECTS: category is created with name and description
     public Category(String name, String description) {
         this.name = name;
         this.description = description;
         this.items = new ArrayList<Item>();
     }
 
-    //Overloading constructor, consturcts a Category with given name but no description
-    //REQUIRES: name != null
-    //MODIFIES: this
-    //EFFECTS: category is created with name and description is empty 
-    public Category(String name){
+    // Overloading constructor, consturcts a Category with given name but no
+    // description
+    // REQUIRES: name != null
+    // MODIFIES: this
+    // EFFECTS: category is created with name and description is empty
+    public Category(String name) {
         this.name = name;
         this.description = "";
     }
 
-    //Add item to lists
-    //REQURIES: item != null
-    //MODIFIES: this
-    //EFFECTS: 
-    public void addItem(Item item){
+    // Add item to lists
+    // REQURIES: item != null
+    // MODIFIES: this
+    // EFFECTS:
+    public void addItem(Item item) {
         items.add(item);
     }
 
-    //Remove item from lists
-    //REQUIRES: item != null
-    //MODIFIES: this
-    //EFFECTS: removes the item if it is present in the list, else no change occurs
+    // Remove item from lists
+    // REQUIRES: item != null
+    // MODIFIES: this
+    // EFFECTS: removes the item if it is present in the list, else no change occurs
     public void removeItem(Item item) {
         items.remove(item);
     }
 
-    //REQUIRES: name != null
-    //EFFECTS: return the first item in category with the given name or null if none exists
+    // REQUIRES: name != null
+    // EFFECTS: return the first item in category with the given name or null if
+    // none exists
     public Item findItemByName(String name) {
-        for(Item i :items){
-            if(i.getName().equals(name)){
+        for (Item i : items) {
+            if (i.getName().equals(name)) {
                 return i;
             }
         }
         return null;
     }
 
-    //REQURIES: name != null
-    //EFFECTS: returns true if item exists, else false
+    // REQURIES: name != null
+    // EFFECTS: returns true if item exists, else false
     public boolean hasItem(String name) {
-        for(Item i : items){
-            if(i.getName().equals(name)){
+        for (Item i : items) {
+            if (i.getName().equals(name)) {
                 return true;
             }
         }
         return false;
     }
 
-    //EFFECTS: removes all item in the category
+    // EFFECTS: removes all item in the category
     public void clearItems() {
         items = new ArrayList<Item>();
     }
 
-    //EFFECTS: return the number of items in this category
-    public int getItemsCount(){ 
+    // EFFECTS: return the number of items in this category
+    public int getItemsCount() {
         return items.size();
     }
 
-    //EFFECTS: average rating must be one decimal place
+    // EFFECTS: average rating must be one decimal place
     public double getAverageRating() {
         double result = 0;
-        for(Item i : items){ 
+        for (Item i : items) {
             result += i.getRating();
         }
         result = result / 2.0;
@@ -91,7 +93,7 @@ public class Category {
         return result;
     }
 
-    //Setters and Getters
+    // Setters and Getters
     public String getName() {
         return name;
     }
