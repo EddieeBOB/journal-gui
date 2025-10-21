@@ -8,6 +8,8 @@ My project is to create an application that lets the user rate anything they wan
  - As a user, I want to able to add items that I want to rate into categories
  - As a user, I want to make categories
  - As a user, I want to choose a rating from 1 to 5 for the item
+ - As a user, I want to be able to save my categories to files
+ - As a user, I want to be able to load my categories from files
 
     ### Future User Stories
  - As a user, I want to sort the items in the categories by rating
