@@ -1,0 +1,36 @@
+{
+    "categories":[
+        {
+            "name": "Books",
+            "description": "this is books",
+            "items": [
+                {
+                    "name": "Book 1",
+                    "description": "this is book1",
+                    "rating": 1
+                },
+                {
+                    "name": "Book 2",
+                    "description": "this is book2",
+                    "rating": 2
+                }
+            ]
+        },
+        {
+            "name": "Movies",
+            "description": "this is movies",
+            "items": [
+                {
+                    "name": "Movie 1",
+                    "description": "this is movie1",
+                    "rating": 3
+                },
+                {
+                    "name": "Movie 2",
+                    "description": "this is movie2",
+                    "rating": 4
+                }
+            ]
+        }
+    ]
+}

@@ -4,6 +4,7 @@ import java.util.*;
 
 public class RatingList {
     ArrayList<Category> categories;
+    
 
     public RatingList() {
         categories = new ArrayList<>();
