@@ -12,10 +12,10 @@ import java.io.IOException;
 public class JsonReaderTest {
 
     @Test
-    void testReaderFileNotFound() {
+    public void testReaderFileNotFound() {
         JsonReader reader = new JsonReader("./data/NoSuchFile.json");
         try{
-            ArrayList<Category> list = reader.read();
+            RatingList list = reader.read();
             fail("IOException expected");
         } catch (IOException e){
             //pass
@@ -23,22 +23,22 @@ public class JsonReaderTest {
     }
 
     @Test
-    void testReaderEmptyList(){
-        JsonReader reader = new JsonReader("./data/testEmptyList.json");
+    public void testReaderEmptyList(){
+        JsonReader reader = new JsonReader("./data/testReaderEmptyRatingList.json");
         try{
-            ArrayList<Category> list = reader.read();
-            assertTrue(list.isEmpty());
+            RatingList list = reader.read();
+            assertTrue(list.getCategories().isEmpty());
         } catch (IOException e){
             fail("Couldn't read from file");
         }
     }
 
     @Test
-    void testReaderNormal(){
-        JsonReader reader = new JsonReader("./data/testReaderNormal");
+    public void testReaderNormal(){
+        JsonReader reader = new JsonReader("./data/testReaderNormal.json");
         try{
-            ArrayList<Category> categories = reader.read();
-            assertEquals(2, categories.size());
+            RatingList list = reader.read();
+            assertEquals(2, list.getCategories().size());
 
             //check categories by getting it
             //check items by getting it

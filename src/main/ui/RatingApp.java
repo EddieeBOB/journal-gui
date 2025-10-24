@@ -172,7 +172,7 @@ public class RatingApp {
         print("Enter Item description (Press ENTER to leave it empty)");
         String desc = input.nextLine();
 
-        print("Enter the rating for the item");
+        print("Enter the rating for the item: ");
         int rating = input.nextInt();
         input.nextLine();
 
@@ -190,7 +190,6 @@ public class RatingApp {
         }
 
         c.addItem(item);
-        ;
         println("Category " + item.getName() + " is sucesfully added.");
     }
 
