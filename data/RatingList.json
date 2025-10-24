@@ -1,0 +1,9 @@
+{"categories": [{
+    "name": "BOOKS",
+    "description": "this is books",
+    "items": [{
+        "name": "BOOK!",
+        "rating": 5,
+        "description": "BOOK!"
+    }]
+}]}

@@ -1,11 +1,19 @@
 package ui;
 
 import model.*;
+import persistence.JsonReader;
+import persistence.JsonWriter;
+
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.*;
 
 public class RatingApp {
+    private static final String JSON_ADDRESS = "./data/RatingList.json";
     private RatingList list;
     private Scanner input;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     public RatingApp() {
         runRatingApp();
@@ -36,6 +44,12 @@ public class RatingApp {
                 case 4:
                     end = true;
                     break;
+                case 5:
+                    saveToFile();
+                    break;
+                case 6:
+                    loadFromFile();
+                    break;
                 default:
                     println("Selection is not valid");
                     break;
@@ -46,6 +60,9 @@ public class RatingApp {
     public void initalize() {
         input = new Scanner(System.in);
         list = new RatingList();
+        jsonWriter = new JsonWriter(JSON_ADDRESS);
+        jsonReader = new JsonReader(JSON_ADDRESS);
+
     }
 
     public void displayCategoryMenu() {
@@ -53,6 +70,8 @@ public class RatingApp {
         println("\n 2. Choose category");
         println("\n 3. Remove category");
         println("\n 4.Quit the App");
+        println("\n 5. Save to File");
+        println("\n 6. Load from File");
     }
 
     public void addCategory() {
@@ -117,11 +136,11 @@ public class RatingApp {
     public void displayItemMenu(Category c) {
         println("\n Category: " + c.getName());
         println("\n1. Add item");
-        println("2. View items");
-        println("3. Rate item");
-        println("4. Remove item");
-        println("5. Show stats");
-        println("6. Back");
+        println("\n2. View items");
+        println("\n3. Rate item");
+        println("\n4. Remove item");
+        println("\n5. Show stats");
+        println("\n6. Back");
     }
 
     @SuppressWarnings("methodlength")
@@ -169,7 +188,7 @@ public class RatingApp {
         print("Enter Item name:");
         String name = input.nextLine();
 
-        print("Enter Item description (Press ENTER to leave it empty)");
+        print("Enter Item description (Press ENTER to leave it empty): ");
         String desc = input.nextLine();
 
         print("Enter the rating for the item: ");
@@ -217,13 +236,13 @@ public class RatingApp {
             rateItem(item);
         }
     }
-    
+
     @SuppressWarnings("methodlength")
     public void rateItem(Item item) {
         println("\n1. Increase rating");
-        println("2. Decrease rating");
-        println("3. Reset rating");
-        println("4. Cancel");
+        println("\n2. Decrease rating");
+        println("\n3. Reset rating");
+        println("\n4. Cancel");
 
         print("Choose the number: ");
         int choice = input.nextInt();
@@ -268,8 +287,28 @@ public class RatingApp {
         }
     }
 
+    public void saveToFile() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(list);
+            jsonWriter.close();
+            println("Saved RatingList to " + JSON_ADDRESS);
+        } catch (FileNotFoundException e) {
+            println("Unable to write to file " + JSON_ADDRESS);
+        }
+    }
+
+    public void loadFromFile() {
+        try {
+            list = jsonReader.read();
+            println("Loaded ratinglist from " + JSON_ADDRESS);
+        } catch (IOException e) {
+            println("UNable to read from file " + JSON_ADDRESS);
+        }
+    }
+
     public void showStats(Category c) {
-        println(c.getAverageRating());
+        println("Average Rating in Category" + c.getAverageRating());
     }
 
     public void println(Object o) {
