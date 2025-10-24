@@ -8,13 +8,14 @@ import org.junit.jupiter.api.Test;
 public class ItemTests {
 
     private Item item;
+
     @BeforeEach
     void runBefore() {
         item = new Item("test1", "this is a test1", 1);
     }
 
     @Test
-    void testConstructor(){
+    void testConstructor() {
         assertEquals("test1", item.getName());
         assertEquals("this is a test1", item.getDescription());
         assertEquals(1, item.getRating());
@@ -39,27 +40,28 @@ public class ItemTests {
     }
 
     @Test
-    void testIncreaseRatingMax(){
+    void testIncreaseRatingMax() {
         item.setRating(5);
         item.increaseRating();
         assertEquals(5, item.getRating());
     }
 
     @Test
-    void testDecreaseRatingNormal(){
+    void testDecreaseRatingNormal() {
         item.setRating(4);
         item.decreaseRating();
         assertEquals(3, item.getRating());
     }
+
     @Test
-    void testDecreaseRatingAtMin(){
+    void testDecreaseRatingAtMin() {
         item.setRating(0);
         item.decreaseRating();
         assertEquals(0, item.getRating());
     }
 
     @Test
-    void testResetRating(){
+    void testResetRating() {
         item.setRating(4);
         item.resetRating();
         assertEquals(0, item.getRating());

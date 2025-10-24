@@ -14,7 +14,7 @@ public class RatingListTests {
     @BeforeEach
     void runBefore() {
         list = new RatingList();
-        cat1 = new Category("cat1","test of cat1");
+        cat1 = new Category("cat1", "test of cat1");
         cat2 = new Category("cat2", "test of cat2");
     }
 
@@ -24,14 +24,14 @@ public class RatingListTests {
     }
 
     @Test
-    void testAddCategory(){
+    void testAddCategory() {
         list.addCategory(cat1);
         assertEquals(1, list.getCategories().size());
         assertTrue(list.getCategories().contains(cat1));
     }
 
     @Test
-    void testAddMultipleCateogries(){
+    void testAddMultipleCateogries() {
         list.addCategory(cat1);
         list.addCategory(cat2);
 
@@ -41,7 +41,7 @@ public class RatingListTests {
     }
 
     @Test
-    void testFindCategorySuccess(){
+    void testFindCategorySuccess() {
         list.addCategory(cat1);
         list.addCategory(cat2);
 
@@ -55,13 +55,13 @@ public class RatingListTests {
     }
 
     @Test
-    void testFindCategoryNotFound(){
+    void testFindCategoryNotFound() {
         list.addCategory(cat1);
         assertNull(list.findCategoryByName("BOB"));
     }
 
     @Test
-    void testRemoveCategory(){
+    void testRemoveCategory() {
         list.addCategory(cat1);
         list.addCategory(cat2);
 
@@ -72,7 +72,7 @@ public class RatingListTests {
     }
 
     @Test
-    void testRemoveCategoryNotFound(){
+    void testRemoveCategoryNotFound() {
         list.addCategory(cat1);
         assertFalse(list.removeCategory("BOB"));
         assertTrue(list.getCategories().contains(cat1));

@@ -7,7 +7,6 @@ import org.json.JSONObject;
 
 public class RatingList {
     ArrayList<Category> categories;
-    
 
     public RatingList() {
         categories = new ArrayList<>();
@@ -47,17 +46,17 @@ public class RatingList {
 
     public ArrayList<Category> getCategories() {
         return categories;
-    }   
-    
+    }
+
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("categories", categoryToJson());
         return json;
     }
 
-    public JSONArray categoryToJson(){
+    public JSONArray categoryToJson() {
         JSONArray jsonArray = new JSONArray();
-        for(Category c : categories){
+        for (Category c : categories) {
             jsonArray.put(c.categoryToJson());
         }
         return jsonArray;

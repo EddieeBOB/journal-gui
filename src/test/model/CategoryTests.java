@@ -41,7 +41,7 @@ public class CategoryTests {
     }
 
     @Test
-    void testRemoveItem(){
+    void testRemoveItem() {
         testCategory.addItem(item1);
         testCategory.addItem(item2);
         testCategory.removeItem(item1);
@@ -61,14 +61,14 @@ public class CategoryTests {
     }
 
     @Test
-    void testHasItem(){ 
+    void testHasItem() {
         testCategory.addItem(item1);
         assertTrue(testCategory.hasItem("item1"));
         assertFalse(testCategory.hasItem("bob the builder"));
     }
 
     @Test
-    void testClearItems(){
+    void testClearItems() {
         testCategory.addItem(item1);
         testCategory.addItem(item2);
 
@@ -78,14 +78,14 @@ public class CategoryTests {
     }
 
     @Test
-    void testGetItemsCount(){ 
+    void testGetItemsCount() {
         assertEquals(0, testCategory.getItemsCount());
         testCategory.addItem(item1);
         assertEquals(1, testCategory.getItemsCount());
     }
-    
+
     @Test
-    void testAverageRating(){
+    void testAverageRating() {
         testCategory.addItem(item1);
         testCategory.addItem(item2);
 
@@ -95,7 +95,7 @@ public class CategoryTests {
     }
 
     @Test
-    void testSetterAndGetters(){
+    void testSetterAndGetters() {
         testCategory.setName("testName");
         assertEquals("testName", testCategory.getName());
         testCategory.setDescription("this is test description 2");

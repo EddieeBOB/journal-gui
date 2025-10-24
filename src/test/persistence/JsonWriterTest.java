@@ -10,19 +10,19 @@ import netscape.javascript.JSException;
 public class JsonWriterTest {
 
     @Test
-    public void testWriterInvalidFile(){
-        try{
+    public void testWriterInvalidFile() {
+        try {
             JsonWriter writer = new JsonWriter("./data/my\0illegal:filename.json");
             writer.open();
             fail("IOException");
-        } catch (IOException e){
-            //pass
+        } catch (IOException e) {
+            // pass
         }
     }
 
     @Test
-    public void testWriterEmptyRatingList(){
-        try{
+    public void testWriterEmptyRatingList() {
+        try {
             RatingList expected = new RatingList();
             JsonWriter writer = new JsonWriter("./data/testWriterEmptyRatingList.json");
             writer.open();
@@ -32,14 +32,14 @@ public class JsonWriterTest {
             JsonReader reader = new JsonReader("./data/testWriterEmptyRatingList.json");
             RatingList rl = reader.read();
             assertEquals(0, rl.getCategories().size());
-        } catch (IOException e){
+        } catch (IOException e) {
             fail("Expection should not have been thrown");
         }
     }
 
     @Test
-    public void testWriterNormal(){
-        try{
+    public void testWriterNormal() {
+        try {
             RatingList expected = new RatingList();
             Category c = new Category("Books");
             Item i = new Item("Book1", 2);

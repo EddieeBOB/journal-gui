@@ -2,8 +2,6 @@ package model;
 
 import org.json.JSONObject;
 
-import persistence.JsonReader;
-
 public class Item {
 
     private String name;
@@ -77,7 +75,7 @@ public class Item {
         this.rating = rating;
     }
 
-    public JSONObject toJson(){
+    public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("name", name);
         json.put("description", description);

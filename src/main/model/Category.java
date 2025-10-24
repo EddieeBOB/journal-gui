@@ -1,9 +1,6 @@
 package model;
 
 import java.util.*;
-
-import javax.sql.rowset.serial.SerialJavaObject;
-
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -128,9 +125,9 @@ public class Category {
         return json;
     }
 
-    public JSONArray itemsToJson(){
+    public JSONArray itemsToJson() {
         JSONArray jsonArray = new JSONArray();
-        for(Item i : items){
+        for (Item i : items) {
             jsonArray.put(i.toJson());
         }
         return jsonArray;

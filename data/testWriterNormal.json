@@ -1,9 +1,15 @@
-{"categories": [{
-    "name": "Books",
-    "description": "",
-    "items": [{
-        "name": "Book1",
-        "rating": 2,
-        "description": ""
-    }]
-}]}
+{
+    "categories": [
+        {
+            "name": "Books",
+            "description": "",
+            "items": [
+                {
+                    "name": "Book1",
+                    "rating": 2,
+                    "description": ""
+                }
+            ]
+        }
+    ]
+}
