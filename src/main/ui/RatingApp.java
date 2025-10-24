@@ -217,7 +217,7 @@ public class RatingApp {
             rateItem(item);
         }
     }
-
+    
     @SuppressWarnings("methodlength")
     public void rateItem(Item item) {
         println("\n1. Increase rating");

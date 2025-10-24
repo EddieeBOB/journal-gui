@@ -2,6 +2,11 @@ package model;
 
 import java.util.*;
 
+import javax.sql.rowset.serial.SerialJavaObject;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 public class Category {
 
     /*
@@ -31,6 +36,7 @@ public class Category {
     public Category(String name) {
         this.name = name;
         this.description = "";
+        this.items = new ArrayList<Item>();
     }
 
     // Add item to lists
@@ -112,5 +118,21 @@ public class Category {
 
     public ArrayList<Item> getListsOfItems() {
         return items;
+    }
+
+    public JSONObject categoryToJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("description", description);
+        json.put("items", itemsToJson());
+        return json;
+    }
+
+    public JSONArray itemsToJson(){
+        JSONArray jsonArray = new JSONArray();
+        for(Item i : items){
+            jsonArray.put(i.toJson());
+        }
+        return jsonArray;
     }
 }

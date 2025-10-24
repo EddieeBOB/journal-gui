@@ -34,6 +34,4 @@ public class JsonWriter {
     public void saveToFile(String json){
         writer.print(json);
     }
-
-    
 }

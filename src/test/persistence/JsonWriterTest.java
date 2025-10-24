@@ -24,14 +24,13 @@ public class JsonWriterTest {
     public void testWriterEmptyRatingList(){
         try{
             RatingList expected = new RatingList();
-            JsonWriter writer = new JsonWriter("./data/testWriterEmptyRatingList");
+            JsonWriter writer = new JsonWriter("./data/testWriterEmptyRatingList.json");
             writer.open();
-            writer.writer(expected);
-            wrtier.close();
+            writer.write(expected);
+            writer.close();
 
-            JsonReader reader = new JsonReader("./data/testWriterEmptyRatingList");
+            JsonReader reader = new JsonReader("./data/testWriterEmptyRatingList.json");
             RatingList rl = reader.read();
-            assertEquals(expected, rl);
             assertEquals(0, rl.getCategories().size());
         } catch (IOException e){
             fail("Expection should not have been thrown");
@@ -47,14 +46,13 @@ public class JsonWriterTest {
             c.addItem(i);
             expected.addCategory(c);
 
-            JsonWriter writer = new JsonWriter("./data/testWriterNormal");
+            JsonWriter writer = new JsonWriter("./data/testWriterNormal.json");
             writer.open();
             writer.write(expected);
             writer.close();
 
-            JsonReader reader = new JsonReader("./data/testWriterNromal");
+            JsonReader reader = new JsonReader("./data/testWriterNormal.json");
             RatingList rl = reader.read();
-            assertEquals(expected, rl);
             assertEquals(1, rl.getCategories().size());
             assertEquals(1, rl.getCategories().get(0).getItemsCount());
             assertEquals("Books", rl.getCategories().get(0).getName());

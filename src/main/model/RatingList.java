@@ -2,6 +2,9 @@ package model;
 
 import java.util.*;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 public class RatingList {
     ArrayList<Category> categories;
     
@@ -45,4 +48,18 @@ public class RatingList {
     public ArrayList<Category> getCategories() {
         return categories;
     }   
+    
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("categories", categoryToJson());
+        return json;
+    }
+
+    public JSONArray categoryToJson(){
+        JSONArray jsonArray = new JSONArray();
+        for(Category c : categories){
+            jsonArray.put(c.categoryToJson());
+        }
+        return jsonArray;
+    }
 }
