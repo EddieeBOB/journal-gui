@@ -1,15 +1,34 @@
-{
-    "categories": [
-        {
-            "name": "Books",
-            "description": "",
-            "items": [
-                {
-                    "name": "Book1",
-                    "rating": 2,
-                    "description": ""
-                }
-            ]
-        }
-    ]
-}
+{"categories": [
+    {
+        "name": "Books",
+        "description": "this is books",
+        "items": [
+            {
+                "name": "Book 1",
+                "rating": 1,
+                "description": "this is book1"
+            },
+            {
+                "name": "Book 2",
+                "rating": 2,
+                "description": "this is book2"
+            }
+        ]
+    },
+    {
+        "name": "Movies",
+        "description": "this is movies",
+        "items": [
+            {
+                "name": "Movie 1",
+                "rating": 3,
+                "description": "this is movie1"
+            },
+            {
+                "name": "Movie 2",
+                "rating": 4,
+                "description": "this is movie2"
+            }
+        ]
+    }
+]}

@@ -40,8 +40,28 @@ public class JsonReaderTest {
             RatingList list = reader.read();
             assertEquals(2, list.getCategories().size());
 
-            // check categories by getting it
-            // check items by getting it
+            // Test first category
+            Category books = list.getCategories().get(0);
+            assertEquals("Books", books.getName());
+            assertEquals("this is books", books.getDescription());
+            assertEquals(2, books.getListsOfItems().size());
+
+            // Test items in first category
+            Item book1 = books.getListsOfItems().get(0);
+            assertEquals("Book 1", book1.getName());
+            assertEquals("this is book1", book1.getDescription());
+            assertEquals(1, book1.getRating());
+
+            Item book2 = books.getListsOfItems().get(1);
+            assertEquals("Book 2", book2.getName());
+            assertEquals("this is book2", book2.getDescription());
+            assertEquals(2, book2.getRating());
+
+            // Test second category
+            Category movies = list.getCategories().get(1);
+            assertEquals("Movies", movies.getName());
+            assertEquals("this is movies", movies.getDescription());
+            assertEquals(2, movies.getListsOfItems().size());
         } catch (IOException e) {
             fail("Couldn't read from file");
         }

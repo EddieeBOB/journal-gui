@@ -37,27 +37,49 @@ public class JsonWriterTest {
         }
     }
 
+    @SuppressWarnings("methodlength")
     @Test
     public void testWriterNormal() {
         try {
             RatingList expected = new RatingList();
-            Category c = new Category("Books");
-            Item i = new Item("Book1", 2);
-            c.addItem(i);
-            expected.addCategory(c);
+            
+            // Create first category with items
+            Category books = new Category("Books", "this is books");
+            books.addItem(new Item("Book 1", "this is book1", 1));
+            books.addItem(new Item("Book 2", "this is book2", 2));
+            expected.addCategory(books);
 
+            // Create second category with items
+            Category movies = new Category("Movies", "this is movies");
+            movies.addItem(new Item("Movie 1", "this is movie1", 3));
+            movies.addItem(new Item("Movie 2", "this is movie2", 4));
+            expected.addCategory(movies);
+
+            // Write to file
             JsonWriter writer = new JsonWriter("./data/testWriterNormal.json");
             writer.open();
             writer.write(expected);
             writer.close();
 
+            // Read it back and verify
             JsonReader reader = new JsonReader("./data/testWriterNormal.json");
-            RatingList rl = reader.read();
-            assertEquals(1, rl.getCategories().size());
-            assertEquals(1, rl.getCategories().get(0).getItemsCount());
-            assertEquals("Books", rl.getCategories().get(0).getName());
+            RatingList actual = reader.read();
+            
+            assertEquals(2, actual.getCategories().size());
+            
+            // Verify first category
+            Category firstCat = actual.getCategories().get(0);
+            assertEquals("Books", firstCat.getName());
+            assertEquals("this is books", firstCat.getDescription());
+            assertEquals(2, firstCat.getListsOfItems().size());
+            
+            // Verify second category
+            Category secondCat = actual.getCategories().get(1);
+            assertEquals("Movies", secondCat.getName());
+            assertEquals("this is movies", secondCat.getDescription());
+            assertEquals(2, secondCat.getListsOfItems().size());
         } catch (IOException e) {
-            fail("Expection should not have been thrown");
+            fail("Exception should not have been thrown");
         }
     }
 
