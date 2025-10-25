@@ -8,6 +8,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.*;
 
+//Represents the rating app application
 public class RatingApp {
     private static final String JSON_ADDRESS = "./data/RatingList.json";
     private RatingList list;
@@ -15,10 +16,13 @@ public class RatingApp {
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
 
+    // EFFECTS: constructs rating app and runs it
     public RatingApp() {
         runRatingApp();
     }
 
+    // MODIFIES: this
+    // EFFECTS: processes user input until user quits
     @SuppressWarnings("methodlength")
     public void runRatingApp() {
         boolean end = false;
@@ -57,6 +61,8 @@ public class RatingApp {
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: initializes rating list, scanner and JSON reader/writer
     public void initalize() {
         input = new Scanner(System.in);
         list = new RatingList();
@@ -65,6 +71,7 @@ public class RatingApp {
 
     }
 
+    // EFFECTS: displays menu options to user
     public void displayCategoryMenu() {
         println("\n 1. Add Category");
         println("\n 2. Choose category");
@@ -74,6 +81,9 @@ public class RatingApp {
         println("\n 6. Load from File");
     }
 
+    // REQUIRES: input is ready
+    // MODIFIES: this
+    // EFFECTS: takes user input and adds new category to rating list
     public void addCategory() {
         println("-----ADD CATEGORY----");
         print("Enter category name: ");
@@ -94,6 +104,8 @@ public class RatingApp {
         println("Category \"" + c.getName() + "\" is sucesfully added.");
     }
 
+    // REQUIRES: input is ready
+    // EFFECTS: displays available categories and opens selected category menu if found
     public void openCategory() {
         println("-------CHOOSING CATEGORY-------");
         if (list.getCategories().isEmpty()) {
@@ -116,6 +128,9 @@ public class RatingApp {
         }
     }
 
+    // REQUIRES: input is ready
+    // MODIFIES: this
+    // EFFECTS: removes category with given name if it exists
     public void removeCategory() {
         if (list.getCategories().isEmpty()) {
             println("No categories to remove.");
@@ -133,6 +148,8 @@ public class RatingApp {
         }
     }
 
+    // REQUIRES: c is not null
+    // EFFECTS: displays menu options for items in given category
     public void displayItemMenu(Category c) {
         println("\n Category: " + c.getName());
         println("\n1. Add item");
@@ -143,6 +160,9 @@ public class RatingApp {
         println("\n6. Back");
     }
 
+    // REQUIRES: category is not null, input is ready
+    // MODIFIES: category
+    // EFFECTS: processes user input for category operations until user exits
     @SuppressWarnings("methodlength")
     public void openCategoryMenu(Category category) {
         boolean end = false;
@@ -177,6 +197,8 @@ public class RatingApp {
         }
     }
 
+    // REQUIRES: list has categories
+    // EFFECTS: prints all categories with numbered index
     public void printCategories() {
         int i = 1;
         for (Category c : list.getCategories()) {
@@ -184,6 +206,10 @@ public class RatingApp {
         }
     }
 
+
+    // REQUIRES: c is not null, input is ready
+    // MODIFIES: c
+    // EFFECTS: adds new item to category based on user input
     public void addItem(Category c) {
         print("Enter Item name:");
         String name = input.nextLine();
@@ -212,6 +238,8 @@ public class RatingApp {
         println("Category " + item.getName() + " is sucesfully added.");
     }
 
+    // REQUIRES: c is not null
+    // EFFECTS: displays all items in category with their ratings
     public void viewItem(Category c) {
         ArrayList<Item> items = c.getListsOfItems();
         for (int i = 0; i < items.size(); i++) {
@@ -219,6 +247,8 @@ public class RatingApp {
         }
     }
 
+    // REQUIRES: c is not null, input is ready
+    // EFFECTS: gets item name from user and calls rateItem if found
     public void getItemToRate(Category c) {
         if (c.getListsOfItems().isEmpty()) {
             println("No items to rate");
@@ -236,7 +266,10 @@ public class RatingApp {
             rateItem(item);
         }
     }
-
+    
+    // REQUIRES: item is not null, input is ready
+    // MODIFIES: item
+    // EFFECTS: processes user input to modify item's rating
     @SuppressWarnings("methodlength")
     public void rateItem(Item item) {
         println("\n1. Increase rating");
@@ -269,6 +302,9 @@ public class RatingApp {
         }
     }
 
+    // REQUIRES: c is not null, input is ready
+    // MODIFIES: c
+    // EFFECTS: removes specified item from category if found
     public void removeItem(Category c) {
         if (c.getListsOfItems().isEmpty()) {
             println("No items to remove");
@@ -287,6 +323,8 @@ public class RatingApp {
         }
     }
 
+    // MODIFIES: JSON_ADDRESS file
+    // EFFECTS: saves rating list to file, prints error if file cannot be accessed
     public void saveToFile() {
         try {
             jsonWriter.open();
@@ -298,6 +336,8 @@ public class RatingApp {
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: loads rating list from file, prints error if file cannot be accessed
     public void loadFromFile() {
         try {
             list = jsonReader.read();
@@ -307,14 +347,19 @@ public class RatingApp {
         }
     }
 
+    // REQUIRES: c is not null
+    // EFFECTS: displays average rating for given category
     public void showStats(Category c) {
         println("Average Rating in Category" + c.getAverageRating());
     }
 
+
+    // EFFECTS: prints given object followed by newline
     public void println(Object o) {
         System.out.println(o);
     }
 
+    // EFFECTS: prints given object without newline
     public void print(Object o) {
         System.out.print(o);
     }

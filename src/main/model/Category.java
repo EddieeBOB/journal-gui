@@ -117,6 +117,7 @@ public class Category {
         return items;
     }
 
+    //EFFECTS: returns category as a object
     public JSONObject categoryToJson() {
         JSONObject json = new JSONObject();
         json.put("name", name);
@@ -125,6 +126,7 @@ public class Category {
         return json;
     }
 
+    //EFFECTS: return items as array
     public JSONArray itemsToJson() {
         JSONArray jsonArray = new JSONArray();
         for (Item i : items) {

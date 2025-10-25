@@ -48,12 +48,14 @@ public class RatingList {
         return categories;
     }
 
+    //EFFECTS: return ratinglist as object
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("categories", categoryToJson());
         return json;
     }
 
+    //EFFECTS: return categories as array
     public JSONArray categoryToJson() {
         JSONArray jsonArray = new JSONArray();
         for (Category c : categories) {

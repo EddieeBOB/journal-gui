@@ -15,6 +15,13 @@ public class ItemTests {
     }
 
     @Test
+    void testConstructorNoDescription(){
+        item = new Item("test2", 1);
+        assertEquals("test2", item.getName());
+        assertEquals(1, item.getRating());
+    }
+
+    @Test
     void testConstructor() {
         assertEquals("test1", item.getName());
         assertEquals("this is a test1", item.getDescription());

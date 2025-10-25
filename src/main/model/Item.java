@@ -55,26 +55,35 @@ public class Item {
         return name;
     }
 
+    //REQUIRE: name != null
+    //EFFECTS: Set name
     public void setName(String name) {
         this.name = name;
     }
 
+    //EFFECTS: return description
     public String getDescription() {
         return description;
     }
 
+    //REQUIRE: name != null
+    //EFFECTS: Set description
     public void setDescription(String description) {
         this.description = description;
     }
 
+    //EFFECTS: get Rating
     public int getRating() {
         return rating;
     }
 
+    //REQUIRE: rating != null
+    //EFFECTS: Set rating
     public void setRating(int rating) {
         this.rating = rating;
     }
 
+    //EFFECTS: returns item as jsonObject
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("name", name);
