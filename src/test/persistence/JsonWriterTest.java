@@ -7,6 +7,8 @@ import org.junit.Test;
 import model.*;
 import netscape.javascript.JSException;
 
+
+//Inspired from https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
 public class JsonWriterTest {
 
     @Test

@@ -11,6 +11,7 @@ import java.util.stream.Stream;
 import org.json.*;
 
 //Represents a reader that reads RatingList from JSON data stored in file
+//Inspired from https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
 public class JsonReader {
     private String file;
 
