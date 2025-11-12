@@ -107,7 +107,7 @@ public class RatingAppPanel extends JFrame {
         JButton saveButton = new JButton("Save to File");
         JButton loadButton = new JButton("Load from File");
         
-        JPanel buttons = new JPanel(new GridLayout(0, 1, 10, 10));
+        JPanel buttons = new JPanel(new GridLayout(4, 1, 10, 10));
         buttons.add(addCategoryButton);
         buttons.add(removeCategoryButton);
         buttons.add(saveButton);
@@ -120,12 +120,12 @@ public class RatingAppPanel extends JFrame {
     private JComponent addLeftPanel() { 
         JPanel panel = new JPanel(new BorderLayout());
         panel.add(addCategoryDetails(), BorderLayout.NORTH);
-        //panel.add(addItemsPanel(), BorderLayout.CENTER);
+        panel.add(addItemsPanel(), BorderLayout.CENTER);
         return panel;
     }
 
     private JComponent addCategoryDetails() { 
-        JPanel panel = new JPanel(new BorderLayout());
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setBorder(BorderFactory.createTitledBorder("Cateogory Details"));
 
         categoryTitleLabel.setFont(categoryTitleLabel.getFont().deriveFont(Font.BOLD, 16));
@@ -133,7 +133,7 @@ public class RatingAppPanel extends JFrame {
         
         categoryDescriptionArea.setRows(5);
         categoryDescriptionArea.setEditable(false);
-
+        categoryDescriptionArea.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
         panel.add(categoryDescriptionArea, BorderLayout.CENTER);
 
         statsLabel.setFont(statsLabel.getFont().deriveFont(Font.PLAIN, 14));
@@ -142,12 +142,46 @@ public class RatingAppPanel extends JFrame {
         return panel;
     }
 
-    // private JComponent addItemsPanel() { 
+    private JComponent addItemsPanel() { 
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.setBorder(BorderFactory.createTitledBorder("Items"));
 
-    // }
+        panel.add(new JScrollPane(itemList), BorderLayout.CENTER);
+        
+        panel.add(addItemButtonsPanel(), BorderLayout.EAST);
+        setUpItemDetailsPanel();
+        panel.add(itemDetailsArea, BorderLayout.SOUTH);
+        
+        return panel;
+    }
 
-    private JComponent addDetailsPanel() { 
-        return new JPanel();
+    private void setUpItemDetailsPanel() { 
+        itemDetailsArea.setRows(5);
+        itemDetailsArea.setEditable(false);
+        itemDetailsArea.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
+        itemDetailsArea.setText("Select an item to see its details.");
+    }
+
+    private JComponent addItemButtonsPanel() { 
+        JPanel controls = new JPanel(new GridLayout(5, 1, 5, 5));
+
+        addItemButton.setEnabled(false);
+        controls.add(addItemButton);
+
+        removeItemButton.setEnabled(false);
+        controls.add(removeItemButton);
+
+        increaseRatingButton.setEnabled(false);
+        controls.add(increaseRatingButton);
+
+        decreaseRatingButton.setEnabled(false);
+        controls.add(decreaseRatingButton);
+
+        resetRatingButton.setEnabled(false);
+        controls.add(resetRatingButton);
+        
+        return controls;
+
     }
 
     // private void addCategory() { 
