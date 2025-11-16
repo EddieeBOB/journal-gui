@@ -4,6 +4,9 @@ import javax.swing.*;
 import javax.swing.border.Border;
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import model.*;
 import persistence.*;
 import java.util.*;
@@ -11,14 +14,17 @@ import java.util.*;
 //Creates RatingApp UI that is translated from RatingApp
 public class RatingAppPanel extends JFrame {
 
-    //RatingApp components
+    // RatingApp components
     private static final String JSON_ADDRESS = "./data/RatingList.json";
     private RatingList list;
     private JsonReader reader;
     private JsonWriter writer;
 
-    //GUI components
+    // GUI components
+    private DefaultListModel categoryListModel;
     private JList<Category> categoryList;
+
+    private DefaultListModel itemListModel;
     private JList<Item> itemList;
 
     private JLabel categoryTitleLabel;
@@ -26,7 +32,7 @@ public class RatingAppPanel extends JFrame {
     private JLabel statsLabel;
     private JTextArea itemDetailsArea;
 
-    //GUI Buttons
+    // GUI Buttons
     private JButton removeCategoryButton;
     private JButton addCategoryButton;
     private JButton addItemButton;
@@ -34,22 +40,25 @@ public class RatingAppPanel extends JFrame {
     private JButton increaseRatingButton;
     private JButton decreaseRatingButton;
     private JButton resetRatingButton;
-    
-    public static void main(String[] args) { 
+
+    public static void main(String[] args) {
         new RatingAppPanel();
     }
 
-    private RatingAppPanel() { 
+    private RatingAppPanel() {
         super("Rating List");
 
-        //Initalize RatingApp components
+        // Initalize RatingApp components
         list = new RatingList();
         reader = new JsonReader(JSON_ADDRESS);
         writer = new JsonWriter(JSON_ADDRESS);
 
-        //Initalize GUI components
-        categoryList = new JList<>();
-        itemList = new JList<>();
+        // Initalize GUI components
+        categoryListModel = new DefaultListModel<>();
+        categoryList = new JList<>(categoryListModel);
+
+        itemListModel = new DefaultListModel<>();
+        itemList = new JList<>(itemListModel);
 
         categoryTitleLabel = new JLabel("Select a category");
         categoryDescriptionArea = new JTextArea();
@@ -71,8 +80,8 @@ public class RatingAppPanel extends JFrame {
     private void buildUI() {
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         setSize(1100, 720);
-        
-        //The content pane of the app
+
+        // The content pane of the app
         JPanel content = new JPanel(new BorderLayout());
         content.add(createTitle(), BorderLayout.NORTH);
         content.add(createSplitPane(), BorderLayout.CENTER);
@@ -88,17 +97,17 @@ public class RatingAppPanel extends JFrame {
         return panel;
     }
 
-    private  JComponent createSplitPane() { 
+    private JComponent createSplitPane() {
         JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, addRightPanel(), addLeftPanel());
-        splitPane.setDividerLocation(0.32);      
-        return splitPane; 
+        splitPane.setDividerLocation(0.32);
+        return splitPane;
     }
 
-    private JComponent addRightPanel() { 
+    private JComponent addRightPanel() {
         JPanel panel = new JPanel(new BorderLayout(500, 10));
-        //Inner and Outer Border
+        // Inner and Outer Border
         Border outer = BorderFactory.createTitledBorder("Categories");
-        Border inner = BorderFactory.createEmptyBorder(10, 10, 10, 10); //Padding
+        Border inner = BorderFactory.createEmptyBorder(10, 10, 10, 10); // Padding
         panel.setBorder(BorderFactory.createCompoundBorder(outer, inner));
 
         panel.add(new JScrollPane(categoryList), BorderLayout.CENTER);
@@ -106,7 +115,10 @@ public class RatingAppPanel extends JFrame {
         JButton addCategoryButton = new JButton("Add Category");
         JButton saveButton = new JButton("Save to File");
         JButton loadButton = new JButton("Load from File");
-        
+
+        // Adds ActionListner
+        addCategoryButton.addActionListener(new AddCategoryHandler());
+
         JPanel buttons = new JPanel(new GridLayout(4, 1, 10, 10));
         buttons.add(addCategoryButton);
         buttons.add(removeCategoryButton);
@@ -117,20 +129,20 @@ public class RatingAppPanel extends JFrame {
         return panel;
     }
 
-    private JComponent addLeftPanel() { 
+    private JComponent addLeftPanel() {
         JPanel panel = new JPanel(new BorderLayout());
         panel.add(addCategoryDetails(), BorderLayout.NORTH);
         panel.add(addItemsPanel(), BorderLayout.CENTER);
         return panel;
     }
 
-    private JComponent addCategoryDetails() { 
+    private JComponent addCategoryDetails() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setBorder(BorderFactory.createTitledBorder("Cateogory Details"));
 
         categoryTitleLabel.setFont(categoryTitleLabel.getFont().deriveFont(Font.BOLD, 16));
         panel.add(categoryTitleLabel, BorderLayout.NORTH);
-        
+
         categoryDescriptionArea.setRows(5);
         categoryDescriptionArea.setEditable(false);
         categoryDescriptionArea.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
@@ -142,27 +154,27 @@ public class RatingAppPanel extends JFrame {
         return panel;
     }
 
-    private JComponent addItemsPanel() { 
+    private JComponent addItemsPanel() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setBorder(BorderFactory.createTitledBorder("Items"));
 
         panel.add(new JScrollPane(itemList), BorderLayout.CENTER);
-        
+
         panel.add(addItemButtonsPanel(), BorderLayout.EAST);
         setUpItemDetailsPanel();
         panel.add(itemDetailsArea, BorderLayout.SOUTH);
-        
+
         return panel;
     }
 
-    private void setUpItemDetailsPanel() { 
+    private void setUpItemDetailsPanel() {
         itemDetailsArea.setRows(5);
         itemDetailsArea.setEditable(false);
-        itemDetailsArea.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
+        itemDetailsArea.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
         itemDetailsArea.setText("Select an item to see its details.");
     }
 
-    private JComponent addItemButtonsPanel() { 
+    private JComponent addItemButtonsPanel() {
         JPanel controls = new JPanel(new GridLayout(5, 1, 5, 5));
 
         addItemButton.setEnabled(false);
@@ -179,36 +191,86 @@ public class RatingAppPanel extends JFrame {
 
         resetRatingButton.setEnabled(false);
         controls.add(resetRatingButton);
-        
+
         return controls;
 
     }
 
-    // private void addCategory() { 
-    //     //stub
-    // }
+    private int buildAddCategoryPanel(JTextField nameField, JTextArea descriptionField) {
+         // Creating name input and description input
+
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.add(new JLabel("Name:"), BorderLayout.NORTH);
+        panel.add(nameField, BorderLayout.CENTER);
+
+        JPanel descriptionArea = new JPanel(new BorderLayout(10, 10));
+        descriptionArea.add(new JLabel("Description"), BorderLayout.NORTH);
+        descriptionArea.add(descriptionField);
+
+        panel.add(descriptionArea, BorderLayout.SOUTH);
+
+        int result = JOptionPane.showConfirmDialog(this, panel, "Add Category", JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE);
+        
+        return result;
+    }
+
+    protected void addCategoryPanel() {
+        JTextField nameField = new JTextField();
+        JTextArea descriptionField = new JTextArea(5, 10);
+        int result = buildAddCategoryPanel(nameField, descriptionField);
+
+        if (result == JOptionPane.OK_OPTION) {
+            String name = nameField.getText().trim();
+
+            if (name.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Category name cannot be empty.", "Input Error",
+                        JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            String description = descriptionField.getText().trim();
+
+            Category c;
+            if (description.isEmpty()) {
+                c = new Category(name);
+            } else {
+                c = new Category(name, description);
+            }
+
+            list.addCategory(c);
+            categoryListModel.addElement(c);
+            categoryList.setSelectedValue(c, true);
+        }
+
+    }
 
     // private void removeCategory() {
-    //     //stub
+    // //stub
     // }
 
-    // private void removeItem() { 
-    //     //stub
+    // private void removeItem() {
+    // //stub
     // }
 
-    // private void increaseRating() { 
-    //     //stub
+    // private void increaseRating() {
+    // //stub
     // }
 
-    // private void decreaseRating() { 
-    //     //stub
+    // private void decreaseRating() {
+    // //stub
     // }
 
     // private void save() {
-    //     //stub
+    // //stub
     // }
 
-    // private void load() { 
-    //     //stub
+    // private void load() {
+    // //stub
     // }
+
+    private class AddCategoryHandler implements ActionListener {
+        public void actionPerformed(ActionEvent e) {
+            addCategoryPanel();
+        }
+    }
 }

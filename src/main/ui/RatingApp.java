@@ -235,7 +235,7 @@ public class RatingApp {
         }
 
         c.addItem(item);
-        println("Category " + item.getName() + " is sucesfully added.");
+        println("Item " + item.getName() + " is sucesfully added.");
     }
 
     // REQUIRES: c is not null
