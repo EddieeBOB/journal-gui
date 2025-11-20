@@ -115,9 +115,11 @@ public class RatingAppPanel extends JFrame {
         JButton addCategoryButton = new JButton("Add Category");
         JButton saveButton = new JButton("Save to File");
         JButton loadButton = new JButton("Load from File");
+        removeCategoryButton.setEnabled(false);
 
         // Adds ActionListner
         addCategoryButton.addActionListener(new AddCategoryHandler());
+        removeCategoryButton.addActionListener(new RemoveCategoryHandler());
 
         JPanel buttons = new JPanel(new GridLayout(4, 1, 10, 10));
         buttons.add(addCategoryButton);
@@ -197,8 +199,6 @@ public class RatingAppPanel extends JFrame {
     }
 
     private int buildAddCategoryPanel(JTextField nameField, JTextArea descriptionField) {
-         // Creating name input and description input
-
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.add(new JLabel("Name:"), BorderLayout.NORTH);
         panel.add(nameField, BorderLayout.CENTER);
@@ -211,7 +211,7 @@ public class RatingAppPanel extends JFrame {
 
         int result = JOptionPane.showConfirmDialog(this, panel, "Add Category", JOptionPane.OK_CANCEL_OPTION,
                 JOptionPane.PLAIN_MESSAGE);
-        
+
         return result;
     }
 
@@ -240,13 +240,71 @@ public class RatingAppPanel extends JFrame {
             list.addCategory(c);
             categoryListModel.addElement(c);
             categoryList.setSelectedValue(c, true);
+            removeCategoryButton.setEnabled(true);
         }
 
     }
 
-    // private void removeCategory() {
-    // //stub
-    // }
+    private void removeCategory() {
+        Category category = categoryList.getSelectedValue();
+        if (category == null) {
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(this, "Remove category " + category.getName() + " ?",
+                "Remove category", JOptionPane.YES_NO_OPTION);
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            list.removeCategory(category.getName());
+            categoryListModel.removeElement(category);
+            if (!categoryListModel.isEmpty()) {
+                categoryList.setSelectedIndex(0);
+            } else {
+                updateCategory(null);
+            }
+        }
+    }
+
+    private void updateCategory(Category c) {
+        // Resets everything back to beginning
+        if (c == null) {
+            resetCategory();
+        }
+        
+        // Uses category to change description areas and other stuff
+        categoryTitleLabel.setText(c.getName());
+        String description = c.getDescription();
+
+        if (description.isEmpty()) {
+            categoryDescriptionArea.setText("No description.");
+        } else {
+            categoryDescriptionArea.setText(description);
+        }
+
+        updateStatus(c);
+        addItemButton.setEnabled(true);
+        removeCategoryButton.setEnabled(true);
+
+        itemListModel.clear();
+        for (Item item : c.getListsOfItems()) {
+            itemListModel.addElement(item);
+        }
+
+        if (!itemListModel.isEmpty()) {
+            itemList.setSelectedIndex(0);
+        } else {
+            updateItem();
+            updateItemButtons();
+        }
+    }
+
+    private void resetCategory() {
+        categoryTitleLabel.setText("Selects a category");
+        categoryDescriptionArea.setText("");
+        statsLabel.setText("Average Rating: N/A");
+        addItemButton.setEnabled(false);
+        removeCategoryButton.setEnabled(false);
+    }
 
     // private void removeItem() {
     // //stub
@@ -271,6 +329,12 @@ public class RatingAppPanel extends JFrame {
     private class AddCategoryHandler implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             addCategoryPanel();
+        }
+    }
+
+    private class RemoveCategoryHandler implements ActionListener {
+        public void actionPerformed(ActionEvent e) {
+            removeCategory();
         }
     }
 }
