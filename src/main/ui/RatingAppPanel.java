@@ -7,6 +7,11 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+
 import model.*;
 import persistence.*;
 import java.util.*;
@@ -17,8 +22,8 @@ public class RatingAppPanel extends JFrame {
     // RatingApp components
     private static final String JSON_ADDRESS = "./data/RatingList.json";
     private RatingList list;
-    private JsonReader reader;
-    private JsonWriter writer;
+    private JsonReader jsonReader;
+    private JsonWriter jsonWriter;
 
     // GUI components
     private DefaultListModel categoryListModel;
@@ -50,8 +55,8 @@ public class RatingAppPanel extends JFrame {
 
         // Initalize RatingApp components
         list = new RatingList();
-        reader = new JsonReader(JSON_ADDRESS);
-        writer = new JsonWriter(JSON_ADDRESS);
+        jsonReader = new JsonReader(JSON_ADDRESS);
+        jsonWriter = new JsonWriter(JSON_ADDRESS);
 
         // Initalize GUI components
         categoryListModel = new DefaultListModel<>();
@@ -118,8 +123,12 @@ public class RatingAppPanel extends JFrame {
         removeCategoryButton.setEnabled(false);
 
         // Adds ActionListner
-        addCategoryButton.addActionListener(new AddCategoryHandler());
-        removeCategoryButton.addActionListener(new RemoveCategoryHandler());
+        addCategoryButton.addActionListener(e -> addCategory());
+        removeCategoryButton.addActionListener(e -> removeCategory());
+        saveButton.addActionListener(e -> saveToFile());
+        loadButton.addActionListener(e -> loadtoFile());
+        
+        categoryList.addListSelectionListener(new UpdateCategorySelection());
 
         JPanel buttons = new JPanel(new GridLayout(4, 1, 10, 10));
         buttons.add(addCategoryButton);
@@ -160,8 +169,8 @@ public class RatingAppPanel extends JFrame {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setBorder(BorderFactory.createTitledBorder("Items"));
 
+        itemList.addListSelectionListener(new UpdateItemSelection());
         panel.add(new JScrollPane(itemList), BorderLayout.CENTER);
-
         panel.add(addItemButtonsPanel(), BorderLayout.EAST);
         setUpItemDetailsPanel();
         panel.add(itemDetailsArea, BorderLayout.SOUTH);
@@ -181,15 +190,19 @@ public class RatingAppPanel extends JFrame {
 
         addItemButton.setEnabled(false);
         controls.add(addItemButton);
+        addItemButton.addActionListener(e -> addItem());
 
         removeItemButton.setEnabled(false);
         controls.add(removeItemButton);
+        removeItemButton.addActionListener(e -> removeItem());
 
         increaseRatingButton.setEnabled(false);
         controls.add(increaseRatingButton);
+        increaseRatingButton.addActionListener(e -> increaseRating());
 
         decreaseRatingButton.setEnabled(false);
         controls.add(decreaseRatingButton);
+        decreaseRatingButton.addActionListener(e -> decreaseRating());
 
         resetRatingButton.setEnabled(false);
         controls.add(resetRatingButton);
@@ -198,24 +211,7 @@ public class RatingAppPanel extends JFrame {
 
     }
 
-    private int buildAddCategoryPanel(JTextField nameField, JTextArea descriptionField) {
-        JPanel panel = new JPanel(new BorderLayout(10, 10));
-        panel.add(new JLabel("Name:"), BorderLayout.NORTH);
-        panel.add(nameField, BorderLayout.CENTER);
-
-        JPanel descriptionArea = new JPanel(new BorderLayout(10, 10));
-        descriptionArea.add(new JLabel("Description"), BorderLayout.NORTH);
-        descriptionArea.add(descriptionField);
-
-        panel.add(descriptionArea, BorderLayout.SOUTH);
-
-        int result = JOptionPane.showConfirmDialog(this, panel, "Add Category", JOptionPane.OK_CANCEL_OPTION,
-                JOptionPane.PLAIN_MESSAGE);
-
-        return result;
-    }
-
-    protected void addCategoryPanel() {
+    protected void addCategory() {
         JTextField nameField = new JTextField();
         JTextArea descriptionField = new JTextArea(5, 10);
         int result = buildAddCategoryPanel(nameField, descriptionField);
@@ -242,7 +238,23 @@ public class RatingAppPanel extends JFrame {
             categoryList.setSelectedValue(c, true);
             removeCategoryButton.setEnabled(true);
         }
+    }
 
+    private int buildAddCategoryPanel(JTextField nameField, JTextArea descriptionField) {
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.add(new JLabel("Name:"), BorderLayout.NORTH);
+        panel.add(nameField, BorderLayout.CENTER);
+
+        JPanel descriptionArea = new JPanel(new BorderLayout(10, 10));
+        descriptionArea.add(new JLabel("Description"), BorderLayout.NORTH);
+        descriptionArea.add(descriptionField);
+
+        panel.add(descriptionArea, BorderLayout.SOUTH);
+
+        int result = JOptionPane.showConfirmDialog(this, panel, "Add Category", JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE);
+
+        return result;
     }
 
     private void removeCategory() {
@@ -265,15 +277,83 @@ public class RatingAppPanel extends JFrame {
         }
     }
 
-    private void updateCategory(Category c) {
-        // Resets everything back to beginning
-        if (c == null) {
-            resetCategory();
+    private void addItem() {
+        Category category = categoryList.getSelectedValue();
+        if (category == null) {
+            JOptionPane.showMessageDialog(this, "Select a category first.", "No Category Selected", 
+                                            JOptionPane.INFORMATION_MESSAGE);
+            return;
         }
-        
+
+        JTextField nameField = new JTextField();
+        JTextArea descArea = new JTextArea(5, 20);
+        descArea.setLineWrap(true);
+        descArea.setWrapStyleWord(true);
+        JSpinner ratingSpinner = new JSpinner(new SpinnerNumberModel(0, 0, 5, 1));
+
+        JPanel form = new JPanel(new GridLayout(0, 1, 5, 5));
+        form.add(new JLabel("Name:"));
+        form.add(nameField);
+        form.add(new JLabel("Description (optional):"));
+        form.add(new JScrollPane(descArea));
+        form.add(new JLabel("Rating (0-5):"));
+        form.add(ratingSpinner);
+
+        int result = JOptionPane.showConfirmDialog(this, form, "Add Item", JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE);
+
+        if (result == JOptionPane.OK_OPTION) {
+            String name = nameField.getText().trim();
+            if (name.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Item name cannot be empty.", "Input Error",
+                        JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            String description = descArea.getText().trim();
+            int rating = (Integer) ratingSpinner.getValue();
+            
+            Item item;
+            if (description.isEmpty()) {
+                item = new Item(name, rating);
+            } else {
+                item = new Item(name, description, rating);
+            }
+            
+            category.addItem(item);
+            itemListModel.addElement(item);
+            itemList.setSelectedValue(item, true);
+            updateStatus(category);
+        }
+    }
+
+    private void removeItem() {
+        Category category = categoryList.getSelectedValue();
+        Item item = itemList.getSelectedValue();
+        if (category == null || item == null) {
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Remove item \"" + item.getName() + "\"?", "Remove Item", JOptionPane.YES_NO_OPTION);
+        if (confirm == JOptionPane.YES_OPTION) {
+            category.removeItem(item);
+            itemListModel.removeElement(item);
+            updateStatus(category);
+            updateItemDetails(null);
+            updateItemButtons(null);
+        }
+    }
+
+    private void updateCategory(Category category) {
+        // Resets everything back to beginning
+        if (category == null) {
+            resetCategory();
+            return;
+        }
+
         // Uses category to change description areas and other stuff
-        categoryTitleLabel.setText(c.getName());
-        String description = c.getDescription();
+        categoryTitleLabel.setText(category.getName());
+        String description = category.getDescription();
 
         if (description.isEmpty()) {
             categoryDescriptionArea.setText("No description.");
@@ -281,21 +361,126 @@ public class RatingAppPanel extends JFrame {
             categoryDescriptionArea.setText(description);
         }
 
-        updateStatus(c);
+        updateStatus(category);
         addItemButton.setEnabled(true);
         removeCategoryButton.setEnabled(true);
 
         itemListModel.clear();
-        for (Item item : c.getListsOfItems()) {
+        for (Item item : category.getListsOfItems()) {
             itemListModel.addElement(item);
         }
 
         if (!itemListModel.isEmpty()) {
             itemList.setSelectedIndex(0);
         } else {
-            updateItem();
-            updateItemButtons();
+            updateItemDetails(null);
+            updateItemButtons(null);
         }
+    }
+
+    private void increaseRating() {
+        Category category = categoryList.getSelectedValue();
+        Item item = itemList.getSelectedValue();
+        if (category == null | item == null) {
+            return;
+        }
+        item.increaseRating();
+        itemList.repaint();
+        updateStatus(category);
+        updateItemDetails(item);
+        JOptionPane.showMessageDialog(this, "Rating increased", "Item updated", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    private void decreaseRating() {
+        Category category = categoryList.getSelectedValue();
+        Item item = itemList.getSelectedValue();
+        if (category == null | item == null) {
+            return;
+        }
+        item.decreaseRating();
+        itemList.repaint();
+        updateStatus(category);
+        updateItemDetails(item);
+        JOptionPane.showMessageDialog(this, "Rating decreased", "Item updated", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    public void saveToFile() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(list);
+            jsonWriter.close();
+            JOptionPane.showMessageDialog(this, "Saved RatingList to " + JSON_ADDRESS, "Save successful", 
+                                            JOptionPane.INFORMATION_MESSAGE);
+        } catch (FileNotFoundException e) {
+            JOptionPane.showMessageDialog(this, "Unable to write to file " + JSON_ADDRESS, "Save Failed", 
+                                            JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void loadtoFile() {
+        try {
+            list = jsonReader.read();
+            refreshCategoryModel(null);
+            JOptionPane.showMessageDialog(this, "Loaded ratinglist from " + JSON_ADDRESS, "Load sucessful", 
+                                            JOptionPane.INFORMATION_MESSAGE);
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Unable to read from file " + JSON_ADDRESS, "Load Failed", 
+                                            JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void refreshCategoryModel(String preferredName) {
+        String fallbackName = preferredName;
+        Category currentSelection = categoryList.getSelectedValue();
+        if (fallbackName == null && currentSelection != null) {
+            fallbackName = currentSelection.getName();
+        }
+
+        categoryListModel.clear();
+        Category match = null;
+        for (Category c : list.getCategories()) {
+            categoryListModel.addElement(c);
+            if (fallbackName != null && c.getName().equalsIgnoreCase(fallbackName)) {
+                match = c;
+            }
+        }
+
+        if (match != null) {
+            categoryList.setSelectedValue(match, true);
+        } else if (!categoryListModel.isEmpty()) {
+            categoryList.setSelectedIndex(0);
+        } else {
+            updateCategory(null);
+        }
+    }
+
+    private void updateItemDetails(Item item) {
+        if (item == null) {
+            itemDetailsArea.setText("Select an item to see details.");
+            return;
+        }
+
+        String description = item.getDescription();
+        if (description.isEmpty()) {
+            description = "No description is provided";
+        }
+        itemDetailsArea.setText(item.getName() + "\nRating: " + item.getRating() + "\n\n" + description);
+    }
+
+    public void updateStatus(Category category) {
+        if (category == null | category.getListsOfItems().isEmpty()) {
+            statsLabel.setText("Average Rating: N/A");
+        } else {
+            statsLabel.setText("Average Rating: " + category.getAverageRating());
+        }
+    }
+
+    public void updateItemButtons(Item item) {
+        boolean hasItem = item != null;
+        removeItemButton.setEnabled(hasItem);
+        increaseRatingButton.setEnabled(hasItem);
+        decreaseRatingButton.setEnabled(hasItem);
+        resetRatingButton.setEnabled(hasItem);
     }
 
     private void resetCategory() {
@@ -306,35 +491,23 @@ public class RatingAppPanel extends JFrame {
         removeCategoryButton.setEnabled(false);
     }
 
-    // private void removeItem() {
-    // //stub
-    // }
-
-    // private void increaseRating() {
-    // //stub
-    // }
-
-    // private void decreaseRating() {
-    // //stub
-    // }
-
-    // private void save() {
-    // //stub
-    // }
-
-    // private void load() {
-    // //stub
-    // }
-
-    private class AddCategoryHandler implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-            addCategoryPanel();
+    private class UpdateCategorySelection implements ListSelectionListener {
+        @Override
+        public void valueChanged(ListSelectionEvent e) {
+            if (!e.getValueIsAdjusting()) {
+                updateCategory(categoryList.getSelectedValue());
+            }
         }
     }
 
-    private class RemoveCategoryHandler implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-            removeCategory();
+    private class UpdateItemSelection implements ListSelectionListener {
+        @Override
+        public void valueChanged(ListSelectionEvent e) {
+            if (!e.getValueIsAdjusting()) {
+                Item selected = itemList.getSelectedValue();
+                updateItemDetails(selected);
+                updateItemButtons(selected);
+            }
         }
     }
 }

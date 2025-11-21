@@ -92,4 +92,10 @@ public class Item {
 
         return json;
     }
+
+    //EFFECTS: overrides toString to return name instead of address
+    @Override
+    public String toString() {
+        return name;
+    }
 }
