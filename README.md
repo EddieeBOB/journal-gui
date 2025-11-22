@@ -13,4 +13,11 @@ My project is to create an application that lets the user rate anything they wan
 
     ### Future User Stories
  - As a user, I want to sort the items in the categories by rating
-  
+
+#  Instructions for End User
+- You can view the panel that displays Category that have already been added to RatingList by looking to your left
+- You can view the panel that displays Item that have already been added to Category by looking to your right
+- You can add multiple Category by clicking "Add Category" 
+- You can add multiple Item by clicking "Item".
+- You can save the state by clicking "save"
+- YOu can load the sate by clicking "load"

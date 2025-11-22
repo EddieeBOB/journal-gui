@@ -36,6 +36,7 @@ public class RatingAppPanel extends JFrame {
     private JTextArea categoryDescriptionArea;
     private JLabel statsLabel;
     private JTextArea itemDetailsArea;
+    private JProgressBar averageRatingBar;
 
     // GUI Buttons
     private JButton removeCategoryButton;
@@ -49,7 +50,9 @@ public class RatingAppPanel extends JFrame {
     public static void main(String[] args) {
         new RatingAppPanel();
     }
-
+    
+    //MODIFIES: this
+    //EFFECTS: intalizes RatingList, JSON Readers/Writers, GUI Components and builds UI
     private RatingAppPanel() {
         super("Rating List");
 
@@ -68,20 +71,34 @@ public class RatingAppPanel extends JFrame {
         categoryTitleLabel = new JLabel("Select a category");
         categoryDescriptionArea = new JTextArea();
         statsLabel = new JLabel("Average rating: N/A");
+        averageRatingBar = new JProgressBar(0, 50);
+        averageRatingBar.setStringPainted(true);
+        averageRatingBar.setValue(0);
+        averageRatingBar.setString("No ratings yet");
+        averageRatingBar.setEnabled(false);
         itemDetailsArea = new JTextArea();
+        initalizeButtons();
 
+        //Build UI
+        buildUI();
+
+        //After building, make it visible
+        setVisible(true);
+    }
+
+    //MODIFIES: this
+    //EFFECTS: initalize all the button JComponets
+    private void initalizeButtons() {
         removeCategoryButton = new JButton("Remove Category");
         addItemButton = new JButton("Add Item");
         removeItemButton = new JButton("Remove Item");
         increaseRatingButton = new JButton("Increase Rating");
         decreaseRatingButton = new JButton("Decrease Rating");
         resetRatingButton = new JButton("Reset Rating");
-
-        buildUI();
-
-        setVisible(true);
     }
 
+    //MODIFIES: this
+    //EFFECTS: sets close on exit, size, and content pane with createTitle() and splitPane()
     private void buildUI() {
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         setSize(1100, 720);
@@ -93,6 +110,7 @@ public class RatingAppPanel extends JFrame {
         setContentPane(content);
     }
 
+    //EFFECTS: returns a JPanel containing title "Rating App"
     private JComponent createTitle() {
         JLabel title = new JLabel("Rating App");
         title.setFont(title.getFont().deriveFont(Font.BOLD, 22));
@@ -102,12 +120,15 @@ public class RatingAppPanel extends JFrame {
         return panel;
     }
 
+    //EFFECTS: returns a JPanel with rightPanel(CATEGORIES) and leftPanel(ITEMS AND DETAILS)
     private JComponent createSplitPane() {
         JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, addRightPanel(), addLeftPanel());
         splitPane.setDividerLocation(0.32);
         return splitPane;
     }
 
+    //MODIFIFES: this
+    //EFFECTS: returns a JPanel with category list, add/remove/save/load buttons and its listeners
     private JComponent addRightPanel() {
         JPanel panel = new JPanel(new BorderLayout(500, 10));
         // Inner and Outer Border
@@ -140,6 +161,8 @@ public class RatingAppPanel extends JFrame {
         return panel;
     }
 
+    //MODOFIES: this
+    //EFFETS: returns a Jpanel with category details at top and items panel in the center
     private JComponent addLeftPanel() {
         JPanel panel = new JPanel(new BorderLayout());
         panel.add(addCategoryDetails(), BorderLayout.NORTH);
@@ -147,6 +170,8 @@ public class RatingAppPanel extends JFrame {
         return panel;
     }
 
+    //MODIFIES: this
+    //EFFECTS: returns a JPanel displaying category title, description area and stats label/panel
     private JComponent addCategoryDetails() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setBorder(BorderFactory.createTitledBorder("Cateogory Details"));
@@ -160,11 +185,16 @@ public class RatingAppPanel extends JFrame {
         panel.add(categoryDescriptionArea, BorderLayout.CENTER);
 
         statsLabel.setFont(statsLabel.getFont().deriveFont(Font.PLAIN, 14));
-        panel.add(statsLabel, BorderLayout.SOUTH);
+        JPanel statPanel = new JPanel(new BorderLayout(5, 5));
+        statPanel.add(statsLabel, BorderLayout.NORTH);
+        statPanel.add(averageRatingBar, BorderLayout.SOUTH);
+        panel.add(statPanel);
 
         return panel;
     }
 
+    //MODIFIES: this
+    //EFFECTS: returns a JPanel with item list, item buttons and listener, and item details area
     private JComponent addItemsPanel() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setBorder(BorderFactory.createTitledBorder("Items"));
@@ -178,6 +208,8 @@ public class RatingAppPanel extends JFrame {
         return panel;
     }
 
+    //MODIFIES: this
+    //EFFECTS: configures itemDetailsArea
     private void setUpItemDetailsPanel() {
         itemDetailsArea.setRows(5);
         itemDetailsArea.setEditable(false);
@@ -185,6 +217,8 @@ public class RatingAppPanel extends JFrame {
         itemDetailsArea.setText("Select an item to see its details.");
     }
 
+    //MODIFIES: this
+    //EFFECTS: add all the items buttons
     private JComponent addItemButtonsPanel() {
         JPanel controls = new JPanel(new GridLayout(5, 1, 5, 5));
 
@@ -211,6 +245,11 @@ public class RatingAppPanel extends JFrame {
 
     }
 
+    //MODIFIES: this
+    //EFFECTS: displays dialog to input category name and description; 
+    //         if OK clicked and name is valid, creates and new Category, 
+    //         updates list model, selects the new category and enable remove button
+    //         show warning if empty
     protected void addCategory() {
         JTextField nameField = new JTextField();
         JTextArea descriptionField = new JTextArea(5, 10);
@@ -240,6 +279,8 @@ public class RatingAppPanel extends JFrame {
         }
     }
 
+    //REQUIRES: nameField and descrpitionField are not null
+    //EFFECTS: returns result of showing a dialog wit name and description 
     private int buildAddCategoryPanel(JTextField nameField, JTextArea descriptionField) {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.add(new JLabel("Name:"), BorderLayout.NORTH);
@@ -257,6 +298,10 @@ public class RatingAppPanel extends JFrame {
         return result;
     }
 
+    //MODIFIES: this
+    //EFFECTS: if category is selected, show confirmation dialog
+    //         if confirmed, removes category from list and model -> selects first category if list not empty
+    //         otherwise resets display
     private void removeCategory() {
         Category category = categoryList.getSelectedValue();
         if (category == null) {
@@ -277,6 +322,11 @@ public class RatingAppPanel extends JFrame {
         }
     }
 
+    //MODIFIES: this
+    //EFFECTS: if no category selected, shows info message and returns;
+    //         if confirmed, removes item from category and model
+    //         updates status, clear items and disable buttons
+    @SuppressWarnings("methodlength")
     private void addItem() {
         Category category = categoryList.getSelectedValue();
         if (category == null) {
@@ -290,17 +340,7 @@ public class RatingAppPanel extends JFrame {
         descArea.setLineWrap(true);
         descArea.setWrapStyleWord(true);
         JSpinner ratingSpinner = new JSpinner(new SpinnerNumberModel(0, 0, 5, 1));
-
-        JPanel form = new JPanel(new GridLayout(0, 1, 5, 5));
-        form.add(new JLabel("Name:"));
-        form.add(nameField);
-        form.add(new JLabel("Description (optional):"));
-        form.add(new JScrollPane(descArea));
-        form.add(new JLabel("Rating (0-5):"));
-        form.add(ratingSpinner);
-
-        int result = JOptionPane.showConfirmDialog(this, form, "Add Item", JOptionPane.OK_CANCEL_OPTION,
-                JOptionPane.PLAIN_MESSAGE);
+        int result = itemForm(nameField, descArea, ratingSpinner);
 
         if (result == JOptionPane.OK_OPTION) {
             String name = nameField.getText().trim();
@@ -326,6 +366,26 @@ public class RatingAppPanel extends JFrame {
         }
     }
 
+    //MODIFES: none
+    //EFFECTS: create a form to asks user for input
+    private int itemForm(JTextField nameField, JTextArea descArea, JSpinner spinner) {
+        JPanel form = new JPanel(new GridLayout(0, 1, 5, 5));
+        form.add(new JLabel("Name:"));
+        form.add(nameField);
+        form.add(new JLabel("Description (optional):"));
+        form.add(new JScrollPane(descArea));
+        form.add(new JLabel("Rating (0-5):"));
+        form.add(spinner);
+
+        return JOptionPane.showConfirmDialog(this, form, "Add Item", 
+                                            JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+
+    }
+
+    //MODIFIES: this
+    //EFFECTS: if category and item are selected, show confirmation dialog;
+    //         if confirmed, removes item from category and model,
+    //         updates stats, clears item details, and disable item buttons
     private void removeItem() {
         Category category = categoryList.getSelectedValue();
         Item item = itemList.getSelectedValue();
@@ -344,6 +404,11 @@ public class RatingAppPanel extends JFrame {
         }
     }
 
+    //MODIFIES: this
+    //EFFECTS: if category is null, resetCategory()
+    //         otherwise updates title, description, stats and enable buttons, populates item list from category
+    //         if item exists, selects first iteml otherwise clears item display
+    @SuppressWarnings("methodlength")
     private void updateCategory(Category category) {
         // Resets everything back to beginning
         if (category == null) {
@@ -378,6 +443,8 @@ public class RatingAppPanel extends JFrame {
         }
     }
 
+    //MODIFIES: this
+    //EFFECTS: if category and item are selected, increase item rating, updates stats and item details
     private void increaseRating() {
         Category category = categoryList.getSelectedValue();
         Item item = itemList.getSelectedValue();
@@ -391,6 +458,8 @@ public class RatingAppPanel extends JFrame {
         JOptionPane.showMessageDialog(this, "Rating increased", "Item updated", JOptionPane.INFORMATION_MESSAGE);
     }
 
+    //MODIFIES: this
+    //EFFECTS: if category and item are selected, decrease item rating, updates stats and item details
     private void decreaseRating() {
         Category category = categoryList.getSelectedValue();
         Item item = itemList.getSelectedValue();
@@ -404,6 +473,8 @@ public class RatingAppPanel extends JFrame {
         JOptionPane.showMessageDialog(this, "Rating decreased", "Item updated", JOptionPane.INFORMATION_MESSAGE);
     }
 
+    //MODIFIES: this
+    //EFFECTS: attempts to write list to JSON file;
     public void saveToFile() {
         try {
             jsonWriter.open();
@@ -417,6 +488,8 @@ public class RatingAppPanel extends JFrame {
         }
     }
 
+    //MODIFIES: this
+    //EFFECTS: attempts to read list to JSON file;
     private void loadtoFile() {
         try {
             list = jsonReader.read();
@@ -429,6 +502,8 @@ public class RatingAppPanel extends JFrame {
         }
     }
 
+    //MODIFIES: this
+    //EFFECTS: clear and repopulates category model from list
     private void refreshCategoryModel(String preferredName) {
         String fallbackName = preferredName;
         Category currentSelection = categoryList.getSelectedValue();
@@ -454,6 +529,9 @@ public class RatingAppPanel extends JFrame {
         }
     }
 
+    //MODIFIES: this
+    //EFFECTS: if item is null display default
+    //         otherwise display item name, rating and description
     private void updateItemDetails(Item item) {
         if (item == null) {
             itemDetailsArea.setText("Select an item to see details.");
@@ -467,14 +545,24 @@ public class RatingAppPanel extends JFrame {
         itemDetailsArea.setText(item.getName() + "\nRating: " + item.getRating() + "\n\n" + description);
     }
 
+    //MODIFIES: this
+    //EFFECTS: if cateogry is null, average rating n/a
+    //         otherwise display average rating
     public void updateStatus(Category category) {
         if (category == null | category.getListsOfItems().isEmpty()) {
-            statsLabel.setText("Average Rating: N/A");
+            resetAverageRating();
         } else {
-            statsLabel.setText("Average Rating: " + category.getAverageRating());
+            double average = category.getAverageRating();
+            statsLabel.setText(String.format("Average rating: %.1f / 5", average));
+            averageRatingBar.setEnabled(true);
+            averageRatingBar.setValue((int) Math.round(average * 10));
+            averageRatingBar.setString(String.format("%.1f / 5", average));
         }
     }
 
+    //MODIFIES: this
+    //EFFECTS: enables all button if item is not null
+    //         disables it if its null
     public void updateItemButtons(Item item) {
         boolean hasItem = item != null;
         removeItemButton.setEnabled(hasItem);
@@ -483,14 +571,26 @@ public class RatingAppPanel extends JFrame {
         resetRatingButton.setEnabled(hasItem);
     }
 
+    //MODIFIES: this
+    //EFFECTS: sets title to defualt, clear descrption and stats, disable buttons
     private void resetCategory() {
         categoryTitleLabel.setText("Selects a category");
         categoryDescriptionArea.setText("");
-        statsLabel.setText("Average Rating: N/A");
+        resetAverageRating();
         addItemButton.setEnabled(false);
         removeCategoryButton.setEnabled(false);
     }
 
+    //MODIFIES: this
+    //EFFECTS: resets AverageRating visuals to defaults
+    private void resetAverageRating() {
+        statsLabel.setText("Average Rating: N/A");
+        averageRatingBar.setValue(0);
+        averageRatingBar.setString("No ratings yet");
+        averageRatingBar.setEnabled(false);
+    }
+
+    //Represents class that implements ListSelectionListerner to override method for valueChanged for updateCategory
     private class UpdateCategorySelection implements ListSelectionListener {
         @Override
         public void valueChanged(ListSelectionEvent e) {
@@ -500,6 +600,7 @@ public class RatingAppPanel extends JFrame {
         }
     }
 
+    //Represents class that implements ListSelectionListerner to override method for valueChanged for updateItem
     private class UpdateItemSelection implements ListSelectionListener {
         @Override
         public void valueChanged(ListSelectionEvent e) {
