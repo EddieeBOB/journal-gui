@@ -1,11 +1,13 @@
 package persistence;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 import java.io.IOException;
-import org.junit.Test;
 import model.*;
-import netscape.javascript.JSException;
+
 
 
 //Inspired from https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git

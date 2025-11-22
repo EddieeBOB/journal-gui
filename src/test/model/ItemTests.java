@@ -73,4 +73,9 @@ public class ItemTests {
         item.resetRating();
         assertEquals(0, item.getRating());
     }
+
+    @Test
+    void testToString() {
+        assertEquals("test1", item.toString());
+    }
 }

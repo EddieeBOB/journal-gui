@@ -101,4 +101,9 @@ public class CategoryTests {
         testCategory.setDescription("this is test description 2");
         assertEquals("this is test description 2", testCategory.getDescription());
     }
+
+    @Test
+    void testToString() {
+        assertEquals("test", testCategory.toString());
+    }
 }
