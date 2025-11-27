@@ -4,7 +4,7 @@ import java.util.*;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-public class Category {
+public class Category extends Observable {
 
     /*
      * Represents a caterogry that can contain rated items.
@@ -23,6 +23,7 @@ public class Category {
         this.name = name;
         this.description = description;
         this.items = new ArrayList<Item>();
+        addObserver(EventLog.getInstance());
     }
 
     // Overloading constructor, consturcts a Category with given name but no
@@ -42,6 +43,7 @@ public class Category {
     // EFFECTS:
     public void addItem(Item item) {
         items.add(item);
+        notifyObservers("Item is added to category " + name + ": " + item.getName());
     }
 
     // Remove item from lists
@@ -50,6 +52,7 @@ public class Category {
     // EFFECTS: removes the item if it is present in the list, else no change occurs
     public void removeItem(Item item) {
         items.remove(item);
+        notifyObservers("Item removed from category " + name + ": " + item.getName());
     }
 
     // REQUIRES: name != null
@@ -78,6 +81,7 @@ public class Category {
     // EFFECTS: removes all item in the category
     public void clearItems() {
         items = new ArrayList<Item>();
+        notifyObservers("All items cleared from category " + name);
     }
 
     // EFFECTS: return the number of items in this category
@@ -103,6 +107,7 @@ public class Category {
 
     public void setName(String name) {
         this.name = name;
+        notifyObservers("Category renamed to " + name);
     }
 
     public String getDescription() {
@@ -111,6 +116,7 @@ public class Category {
 
     public void setDescription(String description) {
         this.description = description;
+        notifyObservers("Description updated for category " + name);
     }
 
     public ArrayList<Item> getListsOfItems() {

@@ -2,7 +2,7 @@ package model;
 
 import org.json.JSONObject;
 
-public class Item {
+public class Item extends Observable {
 
     private String name;
     private String description;
@@ -15,6 +15,7 @@ public class Item {
         this.name = name;
         this.rating = rating;
         this.description = description;
+        addObserver(EventLog.getInstance());
     }
 
     // REQUIRES: name != null && 0 <= rating <= 5
@@ -32,6 +33,7 @@ public class Item {
     public void increaseRating() {
         if (rating < 5) {
             this.rating++;
+            notifyObservers("Rating increased for item " + name + " to " + rating);
         }
     }
 
@@ -41,6 +43,7 @@ public class Item {
     public void decreaseRating() {
         if (rating > 0) {
             this.rating--;
+            notifyObservers("Rating decreased for item " + name + " to " + rating);
         }
     }
 
@@ -48,6 +51,7 @@ public class Item {
     // EFFECTS: resets rating to 0
     public void resetRating() {
         this.rating = 0;
+        notifyObservers("Rating reset for item " + name);
     }
 
     // Setters and Getters
@@ -55,35 +59,38 @@ public class Item {
         return name;
     }
 
-    //REQUIRE: name != null
-    //EFFECTS: Set name
+    // REQUIRE: name != null
+    // EFFECTS: Set name
     public void setName(String name) {
         this.name = name;
+        notifyObservers("Item renamed to " + name);
     }
 
-    //EFFECTS: return description
+    // EFFECTS: return description
     public String getDescription() {
         return description;
     }
 
-    //REQUIRE: name != null
-    //EFFECTS: Set description
+    // REQUIRE: name != null
+    // EFFECTS: Set description
     public void setDescription(String description) {
         this.description = description;
+        notifyObservers("Description updated for item " + name);
     }
 
-    //EFFECTS: get Rating
+    // EFFECTS: get Rating
     public int getRating() {
         return rating;
     }
 
-    //REQUIRE: rating != null
-    //EFFECTS: Set rating
+    // REQUIRE: rating != null
+    // EFFECTS: Set rating
     public void setRating(int rating) {
         this.rating = rating;
+        notifyObservers("Rating set for item " + name + " to " + rating);
     }
 
-    //EFFECTS: returns item as jsonObject
+    // EFFECTS: returns item as jsonObject
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("name", name);
@@ -93,7 +100,7 @@ public class Item {
         return json;
     }
 
-    //EFFECTS: overrides toString to return name instead of address
+    // EFFECTS: overrides toString to return name instead of address
     @Override
     public String toString() {
         return name;

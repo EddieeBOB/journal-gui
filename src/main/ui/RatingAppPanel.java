@@ -4,8 +4,8 @@ import javax.swing.*;
 import javax.swing.border.Border;
 
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
@@ -13,8 +13,8 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import model.*;
+import model.Event;
 import persistence.*;
-import java.util.*;
 
 //Creates RatingApp UI that is translated from RatingApp
 public class RatingAppPanel extends JFrame {
@@ -24,6 +24,7 @@ public class RatingAppPanel extends JFrame {
     private RatingList list;
     private JsonReader jsonReader;
     private JsonWriter jsonWriter;
+    private EventLog eventLog;
 
     // GUI components
     private DefaultListModel categoryListModel;
@@ -38,28 +39,24 @@ public class RatingAppPanel extends JFrame {
     private JTextArea itemDetailsArea;
     private JProgressBar averageRatingBar;
 
-    // GUI Buttons
+    // GUI Buttons (needs to be global because visibilty needs to change)
     private JButton removeCategoryButton;
-    private JButton addCategoryButton;
     private JButton addItemButton;
     private JButton removeItemButton;
     private JButton increaseRatingButton;
     private JButton decreaseRatingButton;
     private JButton resetRatingButton;
-
-    public static void main(String[] args) {
-        new RatingAppPanel();
-    }
     
     //MODIFIES: this
     //EFFECTS: intalizes RatingList, JSON Readers/Writers, GUI Components and builds UI
-    private RatingAppPanel() {
+    public RatingAppPanel() {
         super("Rating List");
 
         // Initalize RatingApp components
         list = new RatingList();
         jsonReader = new JsonReader(JSON_ADDRESS);
         jsonWriter = new JsonWriter(JSON_ADDRESS);
+        eventLog = EventLog.getInstance();
 
         // Initalize GUI components
         categoryListModel = new DefaultListModel<>();
@@ -101,6 +98,7 @@ public class RatingAppPanel extends JFrame {
     //EFFECTS: sets close on exit, size, and content pane with createTitle() and splitPane()
     private void buildUI() {
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+        addWindowListener(new OnWindowClose());
         setSize(1100, 720);
 
         // The content pane of the app
@@ -137,10 +135,17 @@ public class RatingAppPanel extends JFrame {
         panel.setBorder(BorderFactory.createCompoundBorder(outer, inner));
 
         panel.add(new JScrollPane(categoryList), BorderLayout.CENTER);
+        panel.add(addButtonsForCategories(), BorderLayout.SOUTH);
+        categoryList.addListSelectionListener(new UpdateCategorySelection());
 
+        return panel;
+    }
+
+    private JComponent addButtonsForCategories() {
         JButton addCategoryButton = new JButton("Add Category");
         JButton saveButton = new JButton("Save to File");
         JButton loadButton = new JButton("Load from File");
+        JButton seeLogButton = new JButton("See Log");
         removeCategoryButton.setEnabled(false);
 
         // Adds ActionListner
@@ -148,17 +153,15 @@ public class RatingAppPanel extends JFrame {
         removeCategoryButton.addActionListener(e -> removeCategory());
         saveButton.addActionListener(e -> saveToFile());
         loadButton.addActionListener(e -> loadtoFile());
-        
-        categoryList.addListSelectionListener(new UpdateCategorySelection());
+        seeLogButton.addActionListener(e -> seeLog());
 
-        JPanel buttons = new JPanel(new GridLayout(4, 1, 10, 10));
+        JPanel buttons = new JPanel(new GridLayout(5, 1, 10, 10));
         buttons.add(addCategoryButton);
         buttons.add(removeCategoryButton);
         buttons.add(saveButton);
         buttons.add(loadButton);
-        panel.add(buttons, BorderLayout.SOUTH);
-
-        return panel;
+        buttons.add(seeLogButton);
+        return buttons;
     }
 
     //MODOFIES: this
@@ -502,6 +505,29 @@ public class RatingAppPanel extends JFrame {
         }
     }
 
+    private void seeLog() {
+        JTextArea logArea = new JTextArea();
+        for (Event next : eventLog) {
+            logArea.append(next.toString());
+            logArea.append("\n\n");
+        }
+        logArea.setEditable(false);
+        JDialog window = new JDialog(this, "Event log", true);
+        JButton clearLog = new JButton();
+        clearLog.addActionListener(e -> eventLog.clear());
+        window.add(clearLog, BorderLayout.SOUTH);
+        window.setLayout(new BorderLayout(10, 10));
+        window.add(new JScrollPane(logArea), BorderLayout.CENTER);
+        window.setSize(500, 500);
+        window.setVisible(true);
+    }
+    
+    private void windowClosed(WindowEvent e) {
+        for (Event event : eventLog) {
+            System.out.println(event);
+        }
+    }
+
     //MODIFIES: this
     //EFFECTS: clear and repopulates category model from list
     private void refreshCategoryModel(String preferredName) {
@@ -608,6 +634,14 @@ public class RatingAppPanel extends JFrame {
                 Item selected = itemList.getSelectedValue();
                 updateItemDetails(selected);
                 updateItemButtons(selected);
+            }
+        }
+    }
+
+    private class OnWindowClose extends WindowAdapter {
+        public void windowClosing(WindowEvent e) {
+            for (Event event : eventLog) {
+                System.out.println(event);
             }
         }
     }
