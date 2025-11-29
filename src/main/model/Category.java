@@ -95,7 +95,7 @@ public class Category extends Observable {
         for (Item i : items) {
             result += i.getRating();
         }
-        result = result / 2.0;
+        result = result / items.size();
         result = Math.round(result * 10.0) / 10.0;
         return result;
     }

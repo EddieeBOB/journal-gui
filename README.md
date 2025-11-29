@@ -31,3 +31,8 @@ My project is to create an application that lets the user rate anything they wan
 - Rating reset for item (item name)
 - Category (category name) is added to RatingList
 - Category (category name) is removed from RatingList
+
+# Phase 4: Task 3
+![uml](UML.png)
+
+First, I would enforce rating (0-5) into its bounds using try/catch and adding exceptions. Furthermore, I would also add condition to ensure no duplicates are allowed in categories and items. These can make the entire model more robust, avoids any errors later. I would also like to add a RatingAppHandler where it has operations that UI calls. This is to make sure that UI can stay simple, only creating panels and other UI components while isolating UI from model manipulation.
