@@ -46,7 +46,8 @@ public class RatingAppPanel extends JFrame {
     private JButton increaseRatingButton;
     private JButton decreaseRatingButton;
     private JButton resetRatingButton;
-    
+    private JButton clearItemButton;
+
     //MODIFIES: this
     //EFFECTS: intalizes RatingList, JSON Readers/Writers, GUI Components and builds UI
     public RatingAppPanel() {
@@ -92,6 +93,7 @@ public class RatingAppPanel extends JFrame {
         increaseRatingButton = new JButton("Increase Rating");
         decreaseRatingButton = new JButton("Decrease Rating");
         resetRatingButton = new JButton("Reset Rating");
+        clearItemButton = new JButton("Clear Items");
     }
 
     //MODIFIES: this
@@ -223,7 +225,7 @@ public class RatingAppPanel extends JFrame {
     //MODIFIES: this
     //EFFECTS: add all the items buttons
     private JComponent addItemButtonsPanel() {
-        JPanel controls = new JPanel(new GridLayout(5, 1, 5, 5));
+        JPanel controls = new JPanel(new GridLayout(6, 1, 5, 5));
 
         addItemButton.setEnabled(false);
         controls.add(addItemButton);
@@ -242,7 +244,12 @@ public class RatingAppPanel extends JFrame {
         decreaseRatingButton.addActionListener(e -> decreaseRating());
 
         resetRatingButton.setEnabled(false);
+        resetRatingButton.addActionListener(e -> resetRating());
         controls.add(resetRatingButton);
+
+        clearItemButton.setEnabled(false);
+        clearItemButton.addActionListener(e -> clearItems());
+        controls.add(clearItemButton);
 
         return controls;
 
@@ -521,12 +528,6 @@ public class RatingAppPanel extends JFrame {
         window.setSize(500, 500);
         window.setVisible(true);
     }
-    
-    private void windowClosed(WindowEvent e) {
-        for (Event event : eventLog) {
-            System.out.println(event);
-        }
-    }
 
     //MODIFIES: this
     //EFFECTS: clear and repopulates category model from list
@@ -595,6 +596,7 @@ public class RatingAppPanel extends JFrame {
         increaseRatingButton.setEnabled(hasItem);
         decreaseRatingButton.setEnabled(hasItem);
         resetRatingButton.setEnabled(hasItem);
+        clearItemButton.setEnabled(hasItem);
     }
 
     //MODIFIES: this
@@ -605,6 +607,33 @@ public class RatingAppPanel extends JFrame {
         resetAverageRating();
         addItemButton.setEnabled(false);
         removeCategoryButton.setEnabled(false);
+    }
+
+    private void resetRating() {
+        Category category = categoryList.getSelectedValue();
+        Item item = itemList.getSelectedValue();
+        if (category == null | item == null) {
+            return;
+        }
+        item.setRating(0);
+        itemList.repaint();
+        updateStatus(category);
+        updateItemDetails(item);
+        JOptionPane.showMessageDialog(this, "Rating is reset to 0", "Item updated", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    private void clearItems() {
+        Category category = categoryList.getSelectedValue();
+        Item item = itemList.getSelectedValue();
+        if (category == null | item == null) {
+            return;
+        }
+        category.clearItems();
+        itemListModel.clear();
+        updateStatus(category);
+        updateItemButtons(null);
+        updateItemDetails(null);
+        JOptionPane.showMessageDialog(this, "Category cleared", "Item updated", JOptionPane.INFORMATION_MESSAGE);
     }
 
     //MODIFIES: this

@@ -107,7 +107,6 @@ public class Category extends Observable {
 
     public void setName(String name) {
         this.name = name;
-        notifyObservers("Category renamed to " + name);
     }
 
     public String getDescription() {
@@ -116,7 +115,6 @@ public class Category extends Observable {
 
     public void setDescription(String description) {
         this.description = description;
-        notifyObservers("Description updated for category " + name);
     }
 
     public ArrayList<Item> getListsOfItems() {

@@ -63,7 +63,6 @@ public class Item extends Observable {
     // EFFECTS: Set name
     public void setName(String name) {
         this.name = name;
-        notifyObservers("Item renamed to " + name);
     }
 
     // EFFECTS: return description
@@ -75,7 +74,6 @@ public class Item extends Observable {
     // EFFECTS: Set description
     public void setDescription(String description) {
         this.description = description;
-        notifyObservers("Description updated for item " + name);
     }
 
     // EFFECTS: get Rating
@@ -87,7 +85,6 @@ public class Item extends Observable {
     // EFFECTS: Set rating
     public void setRating(int rating) {
         this.rating = rating;
-        notifyObservers("Rating set for item " + name + " to " + rating);
     }
 
     // EFFECTS: returns item as jsonObject

@@ -21,3 +21,13 @@ My project is to create an application that lets the user rate anything they wan
 - You can add multiple Item by clicking "Item".
 - You can save the state by clicking "save"
 - YOu can load the sate by clicking "load"
+
+## Phase 4: Task 2 (Sample Log)
+- Item is added to category abc: (item name)
+- Item removed from category abc: (item name)
+- All items cleared from category: (name)
+- Rating increased for item (item name) to (num)
+- Rating decreased for item (item name) to (num)
+- Rating reset for item (item name)
+- Category (category name) is added to RatingList
+- Category (category name) is removed from RatingList

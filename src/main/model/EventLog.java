@@ -10,7 +10,6 @@ import java.util.Iterator;
  * one EventLog in the system and that the system has global access
  * to the single instance of the EventLog.
  **/
-//Inspried by https://github.students.cs.ubc.ca/CPSC210/AlarmSystem.git
 
 public class EventLog implements Iterable<Event>, Observer {
     /** the only EventLog in the system (Singleton Design Pattern) */
