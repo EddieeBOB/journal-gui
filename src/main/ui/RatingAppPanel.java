@@ -62,7 +62,7 @@ public class RatingAppPanel extends JFrame {
         // Initalize GUI components
         categoryListModel = new DefaultListModel<>();
         categoryList = new JList<>(categoryListModel);
-
+        
         itemListModel = new DefaultListModel<>();
         itemList = new JList<>(itemListModel);
 
