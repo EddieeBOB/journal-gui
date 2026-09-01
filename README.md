@@ -10,7 +10,7 @@ Built with **JavaFX 21** on **Gradle**. The UI was originally Swing; see
 
 ### Categories and items
 
-![Main view](docs/screenshots/main.png)
+![Main view](screenshots/main.png)
 
 Categories live in the sidebar with a live item count. Selecting one shows its description, its
 average rating as a partially-filled star row (4.3 of 5 above, not rounded to a whole star), and
@@ -24,7 +24,7 @@ before you commit to it. There are no Increase, Decrease or Reset buttons.
 
 ### Adding an item
 
-![Inline add form](docs/screenshots/add-item.png)
+![Inline add form](screenshots/add-item.png)
 
 Forms expand in place rather than opening a modal dialog. The submit button stays disabled while
 the name is blank, so the validation is visible before you commit instead of arriving as a
@@ -32,7 +32,7 @@ warning popup afterwards.
 
 ### Non-blocking feedback
 
-![Toast notification](docs/screenshots/toast.png)
+![Toast notification](screenshots/toast.png)
 
 Routine outcomes appear as a toast that dismisses itself. Confirmation dialogs are reserved for
 destructive actions -- removing a category, removing an item, clearing a category -- and for
@@ -40,13 +40,13 @@ save or load failures.
 
 ### Event log
 
-![Event log](docs/screenshots/event-log.png)
+![Event log](screenshots/event-log.png)
 
 Every model change is recorded through the Observer pattern and can be reviewed or cleared here.
 
 ### Empty state
 
-![Empty state](docs/screenshots/empty-state.png)
+![Empty state](screenshots/empty-state.png)
 
 ## User Stories
  - As a user, I want to make items
