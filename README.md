@@ -3,6 +3,51 @@
 
 My project is to create an application that lets the user rate anything they want. It lets you enter **custom catergories** and **custom items** in the categories to _rate_. Every item in the categories will get a _star_ rating of 1 to 5, a limited description, the title and possibly an cover image. Possible features inculding having multiple ratings, sorting items by ratings, having catergories within catergories and showing images. Since this project is very customizble, people can use this to store anything they want. This project interest me because it allows me to keep events that I've done into some sort of lists. Shows, games, or music can be revisited by ratings and also keeps a little memory of how I felt about the item. 
 
+Built with **JavaFX 21** on **Gradle**. The UI was originally Swing; see
+[the design spec](docs/superpowers/specs/2026-09-01-javafx-ui-design.md) for what changed and why.
+
+## Showcase
+
+### Categories and items
+
+![Main view](docs/screenshots/main.png)
+
+Categories live in the sidebar with a live item count. Selecting one shows its description, its
+average rating as a partially-filled star row (4.3 of 5 above, not rounded to a whole star), and
+its items as cards.
+
+### Rate by clicking
+
+Every item card carries its own star row. Click the third star to set a rating of 3; click the
+star that is already the current rating to clear it back to zero. Hovering previews the rating
+before you commit to it. There are no Increase, Decrease or Reset buttons.
+
+### Adding an item
+
+![Inline add form](docs/screenshots/add-item.png)
+
+Forms expand in place rather than opening a modal dialog. The submit button stays disabled while
+the name is blank, so the validation is visible before you commit instead of arriving as a
+warning popup afterwards.
+
+### Non-blocking feedback
+
+![Toast notification](docs/screenshots/toast.png)
+
+Routine outcomes appear as a toast that dismisses itself. Confirmation dialogs are reserved for
+destructive actions -- removing a category, removing an item, clearing a category -- and for
+save or load failures.
+
+### Event log
+
+![Event log](docs/screenshots/event-log.png)
+
+Every model change is recorded through the Observer pattern and can be reviewed or cleared here.
+
+### Empty state
+
+![Empty state](docs/screenshots/empty-state.png)
+
 ## User Stories
  - As a user, I want to make items
  - As a user, I want to able to add items that I want to rate into categories
@@ -27,9 +72,26 @@ My project is to create an application that lets the user rate anything they wan
 - You can view the event log by clicking "Event log"
 
 ## Development
-- `./gradlew run` launches the app
-- `./gradlew test` runs the test suite
-- `./gradlew checkstyleMain` reports style violations (reported, not enforced)
+
+| Command | What it does |
+|---|---|
+| `./gradlew run` | Launches the app |
+| `./gradlew test` | Runs the test suite (58 tests) |
+| `./gradlew checkstyleMain` | Reports style violations (reported, not enforced) |
+
+### Project layout
+
+```
+src/main/model/          domain model, free of any UI dependency
+src/main/persistence/    JSON reading and writing
+src/main/ui/viewmodel/   JavaFX property wrappers around the model
+src/main/ui/view/        JavaFX views and custom controls
+resources/ui/app.css     stylesheet
+src/test/                unit tests
+```
+
+The view models exist so that JavaFX types never reach `model/`. Views bind to view models,
+view models mutate the model, and the model notifies the event log exactly as before.
 
 ## Phase 4: Task 2 (Sample Log)
 - Item is added to category abc: (item name)
