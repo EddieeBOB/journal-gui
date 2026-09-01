@@ -1,0 +1,58 @@
+plugins {
+    id 'application'
+    id 'checkstyle'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+javafx {
+    version = '21'
+    modules = ['javafx.controls']
+}
+
+// This project uses a non-standard layout (src/main/model, not src/main/java/model),
+// so point Gradle at the existing directories rather than moving every file.
+sourceSets {
+    main {
+        java { srcDirs = ['src/main'] }
+        resources { srcDirs = ['src/main/resources'] }
+    }
+    test {
+        java { srcDirs = ['src/test'] }
+    }
+}
+
+dependencies {
+    implementation 'org.json:json:20250517'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        showStandardStreams = true
+    }
+}
+
+application {
+    mainClass = 'ui.Main'
+}
+
+checkstyle {
+    configFile = file('checkstyle.xml')
+    toolVersion = '10.2'
+    // The existing code predates this config being enforced at build time.
+    // Report violations without breaking the build.
+    ignoreFailures = true
+}
