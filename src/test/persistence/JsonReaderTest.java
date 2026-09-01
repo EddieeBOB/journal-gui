@@ -2,10 +2,9 @@ package persistence;
 
 import model.*;
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.BeforeEach;
+
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.io.IOException;
 
 //Inspired from https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
