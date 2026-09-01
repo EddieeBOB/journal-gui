@@ -9,6 +9,8 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
+import model.Event;
+import model.EventLog;
 import ui.viewmodel.RatingListViewModel;
 
 // The application shell: a header bar over a sidebar and detail pane, with the
@@ -73,6 +75,20 @@ public class MainView extends StackPane {
         } catch (IOException e) {
             Dialogs.error(getScene().getWindow(), "Save failed",
                     "Could not write " + viewModel.getJsonPath() + "\n\n" + e.getMessage());
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads the saved rating list when one exists, so a returning user
+    //          opens on their data rather than an empty window. Records either
+    //          outcome in the event log; the load itself is logged by the view
+    //          model, so only the no-file case needs an entry here.
+    public void loadOnStartup() {
+        if (viewModel.hasSavedData()) {
+            load();
+        } else {
+            EventLog.getInstance().logEvent(new Event(
+                    "No saved rating list at " + viewModel.getJsonPath() + ", started empty."));
         }
     }
 

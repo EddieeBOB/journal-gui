@@ -2,10 +2,14 @@ package ui.viewmodel;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import javafx.beans.Observable;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import model.Category;
+import model.Event;
+import model.EventLog;
 import model.RatingList;
 import persistence.JsonReader;
 import persistence.JsonWriter;
@@ -51,19 +55,30 @@ public class RatingListViewModel {
         categories.remove(categoryViewModel);
     }
 
+    // EFFECTS: returns true when a previously saved rating list exists at jsonPath
+    public boolean hasSavedData() {
+        return Files.exists(Paths.get(jsonPath));
+    }
+
     // MODIFIES: the file at jsonPath
-    // EFFECTS: writes the current rating list to disk
+    // EFFECTS: writes the current rating list to disk and records it in the event
+    //          log. Logged here rather than in the caller so that every route into
+    //          a save is recorded exactly once.
     public void save() throws FileNotFoundException {
         jsonWriter.open();
         jsonWriter.write(ratingList);
         jsonWriter.close();
+        EventLog.getInstance().logEvent(new Event("Rating list saved to " + jsonPath));
     }
 
     // MODIFIES: this
-    // EFFECTS: reads the rating list from disk, replacing the current one
+    // EFFECTS: reads the rating list from disk, replacing the current one, and
+    //          records it in the event log. Logged after the read so a failed load
+    //          leaves no entry claiming it succeeded.
     public void load() throws IOException {
         ratingList = jsonReader.read();
         rebuild();
+        EventLog.getInstance().logEvent(new Event("Rating list loaded from " + jsonPath));
     }
 
     // MODIFIES: this

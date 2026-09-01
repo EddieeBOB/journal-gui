@@ -20,7 +20,8 @@ public class RatingApplication extends Application {
     @Override
     public void start(Stage stage) {
         RatingListViewModel viewModel = new RatingListViewModel(JSON_ADDRESS);
-        Scene scene = new Scene(new MainView(viewModel), WIDTH, HEIGHT);
+        MainView mainView = new MainView(viewModel);
+        Scene scene = new Scene(mainView, WIDTH, HEIGHT);
         scene.getStylesheets().add(getClass().getResource("/ui/app.css").toExternalForm());
 
         stage.setTitle("Rating App");
@@ -29,7 +30,12 @@ public class RatingApplication extends Application {
         stage.setMinHeight(560);
         // Preserves the Swing version's behaviour of dumping the log on exit.
         stage.setOnHidden(event -> printEventLog());
+
         stage.show();
+
+        // After show() so that a failure dialog has a window to own and the
+        // confirmation toast animates over a visible stage.
+        mainView.loadOnStartup();
     }
 
     // EFFECTS: prints every logged event to the console

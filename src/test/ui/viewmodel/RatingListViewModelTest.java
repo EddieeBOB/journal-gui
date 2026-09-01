@@ -2,6 +2,8 @@ package ui.viewmodel;
 
 import javafx.collections.ListChangeListener;
 import model.Category;
+import model.Event;
+import model.EventLog;
 import model.Item;
 import model.RatingList;
 import org.junit.jupiter.api.BeforeEach;
@@ -10,6 +12,8 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -129,5 +133,62 @@ public class RatingListViewModelTest {
     void loadFromMissingFileThrows() {
         RatingListViewModel missing = new RatingListViewModel(tempDir.resolve("nope.json").toString());
         assertThrows(IOException.class, missing::load);
+    }
+
+    @Test
+    void hasSavedDataIsFalseUntilSomethingIsSaved() {
+        assertFalse(viewModel.hasSavedData());
+
+        viewModel.addCategory(new Category("Games"));
+        assertFalse(viewModel.hasSavedData());
+    }
+
+    @Test
+    void hasSavedDataIsTrueAfterSaving() throws IOException {
+        viewModel.addCategory(new Category("Games"));
+        viewModel.save();
+
+        assertTrue(viewModel.hasSavedData());
+        assertTrue(new RatingListViewModel(jsonPath).hasSavedData());
+    }
+
+    @Test
+    void saveIsRecordedInTheEventLog() throws IOException {
+        EventLog.getInstance().clear();
+
+        viewModel.save();
+
+        assertTrue(loggedDescriptions().contains("Rating list saved to " + jsonPath));
+    }
+
+    @Test
+    void loadIsRecordedInTheEventLog() throws IOException {
+        viewModel.save();
+        EventLog.getInstance().clear();
+
+        viewModel.load();
+
+        assertTrue(loggedDescriptions().contains("Rating list loaded from " + jsonPath));
+    }
+
+    // A load that never completed must not leave an entry claiming it did.
+    @Test
+    void failedLoadIsNotRecordedInTheEventLog() {
+        String missingPath = tempDir.resolve("nope.json").toString();
+        RatingListViewModel missing = new RatingListViewModel(missingPath);
+        EventLog.getInstance().clear();
+
+        assertThrows(IOException.class, missing::load);
+
+        assertFalse(loggedDescriptions().contains("Rating list loaded from " + missingPath));
+    }
+
+    // EFFECTS: returns the descriptions of every event currently in the log
+    private List<String> loggedDescriptions() {
+        List<String> descriptions = new ArrayList<>();
+        for (Event event : EventLog.getInstance()) {
+            descriptions.add(event.getDescription());
+        }
+        return descriptions;
     }
 }
