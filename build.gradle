@@ -24,7 +24,11 @@ javafx {
 sourceSets {
     main {
         java { srcDirs = ['src/main'] }
-        resources { srcDirs = ['src/main/resources'] }
+        // Resources live outside src/main deliberately. Eclipse (and so the
+        // VS Code Java extension) cannot nest one source folder inside another,
+        // and a nested src/main/resources makes project configuration fail
+        // outright, which leaves every type unresolved in the editor.
+        resources { srcDirs = ['resources'] }
     }
     test {
         java { srcDirs = ['src/test'] }

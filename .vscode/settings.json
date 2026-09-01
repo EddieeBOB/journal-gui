@@ -1,6 +1,19 @@
 {
     "java.checkstyle.configuration": "${workspaceFolder}/checkstyle.xml",
     "java.checkstyle.version": "10.2",
+
     "java.import.gradle.enabled": true,
-    "java.import.gradle.wrapper.enabled": true
+    "java.import.gradle.wrapper.enabled": true,
+
+    // The project targets Java 21 but only JDK 11 is installed system-wide.
+    // Point the language server at the JDK the Gradle toolchain provisioned,
+    // otherwise nothing on a Java 21 classpath resolves -- JavaFX included.
+    "java.import.gradle.java.home": "/Users/eddielam/.gradle/jdks/eclipse_adoptium-21-aarch64-os_x.2/jdk-21.0.12.1+1/Contents/Home",
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-21",
+            "path": "/Users/eddielam/.gradle/jdks/eclipse_adoptium-21-aarch64-os_x.2/jdk-21.0.12.1+1/Contents/Home",
+            "default": true
+        }
+    ]
 }
