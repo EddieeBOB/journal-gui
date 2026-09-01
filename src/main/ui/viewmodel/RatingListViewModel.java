@@ -2,6 +2,7 @@ package ui.viewmodel;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import javafx.beans.Observable;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import model.Category;
@@ -16,7 +17,14 @@ public class RatingListViewModel {
     private final String jsonPath;
     private final JsonReader jsonReader;
     private final JsonWriter jsonWriter;
-    private final ObservableList<CategoryViewModel> categories = FXCollections.observableArrayList();
+    // The extractor makes the list fire an update when a category is renamed or
+    // its items change, so the sidebar can redraw its name, count and average.
+    private final ObservableList<CategoryViewModel> categories = FXCollections.observableArrayList(
+            categoryViewModel -> new Observable[] {
+                categoryViewModel.nameProperty(),
+                categoryViewModel.itemCountProperty(),
+                categoryViewModel.averageRatingProperty()
+            });
     private RatingList ratingList;
 
     // EFFECTS: creates an empty view model that saves to and loads from jsonPath

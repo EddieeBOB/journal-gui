@@ -46,7 +46,8 @@ test {
 }
 
 application {
-    mainClass = 'ui.Main'
+    // Overridable with -PmainClass=... so a scratch entry point can be run.
+    mainClass = findProperty('mainClass') ?: 'ui.Main'
 }
 
 checkstyle {

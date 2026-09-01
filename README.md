@@ -15,12 +15,21 @@ My project is to create an application that lets the user rate anything they wan
  - As a user, I want to sort the items in the categories by rating
 
 #  Instructions for End User
-- You can view the panel that displays Category that have already been added to RatingList by looking to your left
-- You can view the panel that displays Item that have already been added to Category by looking to your right
-- You can add multiple Category by clicking "Add Category" 
-- You can add multiple Item by clicking "Item".
-- You can save the state by clicking "save"
-- YOu can load the sate by clicking "load"
+- Run the app with `./gradlew run` (the Gradle wrapper downloads JDK 21 and JavaFX on first use)
+- You can view the categories you have added in the sidebar on the left
+- You can add a category by clicking "+ New category", which opens a form in place
+- You can select a category to see its description, average rating and items
+- You can add an item by clicking "+ Add item" and setting its stars in the form
+- You can rate an item by clicking a star on its card; clicking the current rating again clears it
+- You can remove an item from the "..." menu on its card
+- You can remove a category or clear its items from the "..." menu beside the category title
+- You can save the state by clicking "Save" and load it by clicking "Load"
+- You can view the event log by clicking "Event log"
+
+## Development
+- `./gradlew run` launches the app
+- `./gradlew test` runs the test suite
+- `./gradlew checkstyleMain` reports style violations (reported, not enforced)
 
 ## Phase 4: Task 2 (Sample Log)
 - Item is added to category abc: (item name)

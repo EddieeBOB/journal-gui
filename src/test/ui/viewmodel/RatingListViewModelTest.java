@@ -1,5 +1,6 @@
 package ui.viewmodel;
 
+import javafx.collections.ListChangeListener;
 import model.Category;
 import model.Item;
 import model.RatingList;
@@ -101,6 +102,27 @@ public class RatingListViewModelTest {
         loaded.getItems().get(0).setRating(4);
 
         assertEquals(4.0, loaded.getAverageRating(), 0.001);
+    }
+
+    // The sidebar renders each category with its item count, so the list has to
+    // fire an update when a category changes, not only on add and remove.
+    @Test
+    void categoriesListFiresUpdateWhenACategoryGainsAnItem() {
+        CategoryViewModel games = viewModel.addCategory(new Category("Games"));
+        int[] updates = {0};
+        viewModel.getCategories().addListener((ListChangeListener<CategoryViewModel>) change -> {
+            while (change.next()) {
+                if (change.wasUpdated()) {
+                    updates[0]++;
+                }
+            }
+        });
+
+        games.addItem(new Item("Outer Wilds", 3));
+
+        // More than one extracted property changes, so the exact count is not the
+        // point; what matters is that the list notified at all.
+        assertTrue(updates[0] >= 1);
     }
 
     @Test

@@ -1,12 +1,6 @@
 {
-    "java.project.sourcePaths": [
-        "src/main",
-        "src/test"
-    ],
-    "java.project.outputPath": "bin",
-    "java.project.referencedLibraries": [
-        "lib/**/*.jar"
-    ],
     "java.checkstyle.configuration": "${workspaceFolder}/checkstyle.xml",
-    "java.checkstyle.version": "10.2"
+    "java.checkstyle.version": "10.2",
+    "java.import.gradle.enabled": true,
+    "java.import.gradle.wrapper.enabled": true
 }
